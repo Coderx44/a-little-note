@@ -1,0 +1,2620 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Aisle be yours, Sloth Bear 🛒</title>
+<meta name="description" content="A very romantic grocery run.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#FFF8F3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.92em' font-size='92'%3E🛒%3C/text%3E%3C/svg%3E">
+<link rel="preload" href="fonts/luckiest-guy.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/chewy.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* ============================================================
+   STICKER TYPE — self-hosted so the reel look survives on any phone,
+   and so the page makes no third-party requests.
+   Each card's line has its own mood, so each mood gets its own face.
+   Luckiest Guy, Chewy, Yellowtail: Apache 2.0. The rest: OFL 1.1.
+   ============================================================ */
+@font-face{font-family:"Luckiest Guy";src:url(fonts/luckiest-guy.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Chewy";src:url(fonts/chewy.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Serif Display";src:url(fonts/dm-serif-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Yellowtail";src:url(fonts/yellowtail.woff2) format("woff2");font-display:swap}        /* neon: spicy */
+@font-face{font-family:"Shrikhand";src:url(fonts/shrikhand.woff2) format("woff2");font-display:swap}          /* filmy: Hinglish */
+@font-face{font-family:"Great Vibes";src:url(fonts/great-vibes.woff2) format("woff2");font-display:swap}      /* tender */
+@font-face{font-family:"Rubik Wet Paint";src:url(fonts/rubik-wet-paint.woff2) format("woff2");font-display:swap} /* honey drip */
+@font-face{font-family:"Fredoka";src:url(fonts/fredoka.woff2) format("woff2");font-weight:600;font-display:swap} /* soft */
+
+/* ============================================================
+   TOKENS — the same paper, ink and berry as the other two pages
+   ============================================================ */
+:root{
+  --paper:#FFF8F3;
+  --paper-deep:#FFEDE4;
+  --blush:#FFD9E4;
+  --rose:#FF6B9D;
+  --berry:#B4235C;
+  --ink:#2B3A67;
+  --ink-soft:#5A6B99;
+  --highlight:#FFE566;
+  --bear:#3B2A2A;
+  --bear-cream:#F0DCC0;
+
+  --font-script:"Snell Roundhand","Apple Chancery","Brush Script MT",cursive;
+  --font-hand:"Bradley Hand","Chalkboard SE","Comic Sans MS",cursive;
+  --font-body:"Avenir Next","Avenir","Segoe UI",system-ui,-apple-system,sans-serif;
+  --font-util:ui-monospace,"SF Mono",Menlo,Consolas,monospace;
+  --font-pop:"Luckiest Guy","Arial Rounded MT Bold","Arial Black",sans-serif;
+  --font-bubble:"Chewy","Chalkboard SE","Marker Felt",cursive;
+  --font-serif:"DM Serif Display",Georgia,"Times New Roman",serif;
+  --font-neon:"Yellowtail","Snell Roundhand",cursive;
+  --font-filmy:"Shrikhand","Luckiest Guy",Georgia,serif;
+  --font-vibes:"Great Vibes","Snell Roundhand",cursive;
+  --font-drip:"Rubik Wet Paint","Luckiest Guy",sans-serif;
+  --font-soft:"Fredoka","Arial Rounded MT Bold",sans-serif;
+
+  /* sticker fills */
+  --honey:linear-gradient(180deg,#FFF1A8 0%,#FFC93C 30%,#F59E0B 62%,#B45309 100%);
+  --retro:linear-gradient(180deg,#FFF36B 0%,#FFC400 50%,#FF8A00 100%);
+  --sunny:linear-gradient(180deg,#FFF59D 0%,#FFD21F 40%,#FF9A00 100%);
+  --blush-fill:linear-gradient(180deg,#FFD1E3 0%,#FF5C9A 55%,#E11D74 100%);
+  --rainbow:linear-gradient(90deg,#FF3B3B 0%,#FF9F1C 18%,#FFD21F 34%,#39C76E 52%,#2E9BFF 70%,#8B5CF6 86%,#FF4FA3 100%);
+
+  --shadow-paper:0 1px 2px rgba(43,58,103,.08),0 8px 24px -8px rgba(43,58,103,.18);
+  --shadow-lift:0 2px 4px rgba(43,58,103,.10),0 18px 40px -12px rgba(180,35,92,.28);
+  --radius:18px;
+  --ease-soft:cubic-bezier(.22,.61,.36,1);
+  --ease-pop:cubic-bezier(.34,1.56,.64,1);
+
+  /* where the pile sits while the cards are dealt onto it */
+  --stick:clamp(52px,8vh,84px);
+  --stick:clamp(52px,8svh,84px);
+  /* one beat of the sticker sequence */
+  --beat:280ms;
+  --lead:320ms;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{
+  -webkit-text-size-adjust:100%;
+  color-scheme:light;
+  background:var(--paper);
+}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:var(--font-body);
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 80% -10%,var(--blush) 0%,transparent 60%),
+    radial-gradient(900px 500px at 5% 100%,#FFE9F1 0%,transparent 62%),
+    var(--paper);
+  line-height:1.6;
+  overflow-x:hidden;
+}
+img,svg{max-width:100%;height:auto;display:block}
+button{
+  font:inherit;
+  color:inherit;
+  touch-action:manipulation;
+  -webkit-tap-highlight-color:rgba(255,107,157,.24);
+}
+h1,h2{text-wrap:balance}
+:focus-visible{
+  outline:3px solid var(--berry);
+  outline-offset:3px;
+  border-radius:6px;
+}
+.sr-only{
+  position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+  overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0;
+}
+
+/* ============================================================
+   AMBIENT SKY — the same drifting petals and hearts
+   ============================================================ */
+.sky{position:absolute;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.drift{
+  position:absolute;
+  top:-8vh;
+  left:var(--x);
+  font-size:var(--size);
+  opacity:0;
+  animation:drift var(--dur) linear var(--delay) infinite;
+  will-change:transform,opacity;
+}
+@keyframes drift{
+  0%{transform:translate3d(0,-10vh,0) rotate(0deg);opacity:0}
+  8%{opacity:.75}
+  92%{opacity:.6}
+  100%{transform:translate3d(var(--sway),112vh,0) rotate(var(--spin));opacity:0}
+}
+
+.shell{
+  position:relative;
+  z-index:2;
+  width:min(880px,calc(100% - 40px));
+  margin:0 auto;
+}
+.band{padding:clamp(56px,9vw,104px) 0}
+.eyebrow{
+  font-family:var(--font-util);
+  font-size:11px;
+  letter-spacing:.22em;
+  text-transform:uppercase;
+  color:var(--berry);
+  margin:0 0 14px;
+}
+.section-title{
+  margin:0;
+  font-size:clamp(24px,4.4vw,34px);
+  letter-spacing:-.02em;
+  line-height:1.18;
+}
+
+/* Reveal-on-scroll, as on the main page: the `translate` longhand, so a
+   component's own rotate/scale survives the reveal. */
+.rise{
+  opacity:0;
+  translate:0 26px;
+  transition:opacity .7s var(--ease-soft),translate .7s var(--ease-soft);
+}
+.rise.is-in{opacity:1;translate:0 0}
+
+/* ============================================================
+   THE REELS — full-screen slides she swipes through one at a time,
+   the way a reel plays. The browser does the swiping (scroll-snap),
+   so it feels native on a phone; the script only listens.
+   ============================================================ */
+html,body{height:100%;overflow:hidden}
+body{background:#0B0B10}
+.reels{
+  position:fixed;
+  inset:0;
+  overflow-x:hidden;
+  overflow-y:auto;
+  scroll-snap-type:y mandatory;
+  overscroll-behavior:contain;
+  scrollbar-width:none;
+  outline:none;
+}
+.reels::-webkit-scrollbar{display:none}
+.slide{
+  position:relative;
+  height:100%;
+  overflow:hidden;
+  scroll-snap-align:start;
+  scroll-snap-stop:always; /* a hard flick still stops at the very next one */
+}
+.slide--fit{container-type:size}
+/* the bill runs longer than a screen, so it scrolls freely inside its snap */
+.slide--free{height:auto;min-height:100%;overflow:visible}
+.paper{
+  color:var(--ink);
+  background:
+    radial-gradient(1200px 600px at 80% -10%,var(--blush) 0%,transparent 60%),
+    radial-gradient(900px 500px at 5% 100%,#FFE9F1 0%,transparent 62%),
+    var(--paper);
+}
+
+/* ---------- the cover ---------- */
+.cover{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:20px 22px calc(16px + env(safe-area-inset-bottom,0px));
+}
+.cover__in{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center}
+.cover .eyebrow{font-size:clamp(11px,1.8cqh,15px);letter-spacing:.2em;margin-bottom:10px}
+.hero__name{margin:0;font-weight:400;color:var(--berry);line-height:.92}
+.hero__name:focus,.hero__name:focus-visible{outline:none}
+.hero__to{
+  display:block;
+  font-family:var(--font-hand);
+  font-size:clamp(18px,3.4cqh,28px);
+  color:var(--ink);
+  margin-bottom:4px;
+}
+.hero__pun{
+  display:block;
+  font-family:var(--font-script);
+  font-size:clamp(46px,min(15cqw,9.5cqh),124px);
+  animation:sway 6s ease-in-out infinite;
+}
+@keyframes sway{
+  0%,100%{transform:rotate(-1.5deg)}
+  50%{transform:rotate(1.5deg)}
+}
+.hero__aside{
+  margin:8px 0 0;
+  font-family:var(--font-hand);
+  font-size:clamp(14px,2.2cqh,17.5px);
+  color:var(--ink-soft);
+  rotate:-1.5deg;
+}
+.hero__sub{
+  max-width:33ch;
+  margin:clamp(10px,2cqh,20px) auto 0;
+  font-size:clamp(15px,2.4cqh,19px);
+  line-height:1.5;
+}
+.hero__sub b{color:var(--berry);font-weight:600}
+.hero__hint{
+  display:inline-flex;
+  align-items:center;
+  gap:8px;
+  margin:clamp(10px,1.8cqh,18px) 0 0;
+  padding:7px 14px;
+  border-radius:999px;
+  background:#fff;
+  box-shadow:var(--shadow-paper);
+  font-family:var(--font-util);
+  font-size:11px;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.bear{
+  width:clamp(92px,20cqh,190px);
+  margin:clamp(8px,2cqh,22px) auto 0;
+  animation:bearBob 4.5s ease-in-out infinite;
+}
+@keyframes bearBob{
+  0%,100%{transform:translateY(0) rotate(-2deg)}
+  50%{transform:translateY(-9px) rotate(2deg)}
+}
+.bear__eye,.bear__arm{transform-box:fill-box}
+.bear__eye{transform-origin:center;animation:blink 5.2s infinite}
+@keyframes blink{
+  0%,95.5%,100%{transform:scaleY(1)}
+  97.5%{transform:scaleY(.08)}
+}
+.bear__arm{transform-origin:50% 0%;animation:wave 3.4s ease-in-out infinite}
+@keyframes wave{
+  0%,60%,100%{transform:rotate(0deg)}
+  75%{transform:rotate(-20deg)}
+  88%{transform:rotate(-6deg)}
+}
+.cue{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:2px;
+  margin:clamp(8px,2cqh,20px) 0 0;
+  padding:8px 18px;
+  border:0;
+  background:none;
+  cursor:pointer;
+  font-family:var(--font-util);
+  font-size:11px;
+  letter-spacing:.2em;
+  text-transform:uppercase;
+  color:var(--berry);
+}
+.cue__chev{font-size:24px;line-height:1;animation:nudgeUp 1.4s ease-in-out infinite}
+@keyframes nudgeUp{0%,100%{translate:0 0}50%{translate:0 -9px}}
+@media (max-height:620px){
+  .hero__hint{display:none}
+}
+
+/* ---------- crochet sunflowers on the cover, as in a-little-question:
+   they float in place, and she can grab one, drag it and fling it ---------- */
+.sunflower{
+  position:absolute;
+  left:0;
+  top:0;
+  z-index:3; /* above the cover's text, so they can actually be grabbed */
+  display:block;
+  width:clamp(74px,12vw,132px);
+  line-height:0;
+  cursor:grab;
+  touch-action:none; /* a drag must not become a swipe */
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-tap-highlight-color:transparent;
+  will-change:transform;
+  filter:drop-shadow(0 8px 16px rgba(124,45,18,.2));
+}
+.sunflower.is-held{cursor:grabbing;z-index:4}
+/* the bob lives on the svg, so the wrapper's transform stays free for dragging */
+.sunflower svg{
+  display:block;
+  width:100%;
+  height:auto;
+  pointer-events:none;
+  animation:flowerBob 2.4s cubic-bezier(.45,-.3,.55,1.3) infinite;
+}
+.sunflower--right svg{animation-delay:-1.2s} /* out of phase, so they float independently */
+@keyframes flowerBob{
+  0%,100%{transform:translateY(0) rotate(-6deg)}
+  50%{transform:translateY(-26px) rotate(6deg)}
+}
+@media (max-width:600px){
+  .sunflower{width:clamp(56px,18vw,84px)}
+}
+
+/* ---------- a reel ---------- */
+.reel{background:#0B0B10;color:#fff;perspective:1100px}
+.reel__bg{ /* the photo again, blurred and dimmed ahead of time, filling the edges */
+  position:absolute;
+  inset:-14%;
+  background-size:cover;
+  background-position:center;
+  transform:translateY(calc(var(--o,0) * 30%));
+}
+.reel__bg::after{ /* scrims, so the bars and captions read on any photo */
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(180deg,rgba(0,0,0,.5) 0%,rgba(0,0,0,0) 20%,rgba(0,0,0,0) 62%,rgba(0,0,0,.72) 100%);
+}
+/* While she swipes, the outgoing reel tips back and the incoming one rises
+   to meet her: --o is how far this reel is from the screen, in screens. */
+.stage{
+  position:relative;
+  z-index:1;
+  height:100%;
+  width:min(100%,480px);
+  margin:0 auto;
+  display:flex;
+  flex-direction:column;
+  transform-origin:50% 50%;
+  transform:translateY(calc(var(--o,0) * 14%)) rotateX(calc(var(--o,0) * -11deg)) scale(calc(1 - var(--ao,0) * .1));
+  opacity:calc(1 - var(--ao,0) * .45);
+}
+.reel__top{
+  flex:none;
+  height:calc(56px + env(safe-area-inset-top,0px));
+  padding:calc(22px + env(safe-area-inset-top,0px)) 14px 0;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  font-family:var(--font-util);
+  font-size:10.5px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.82);
+  text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+.reel__top b{color:#FFD1E3;font-weight:600}
+.cam{flex:1 1 auto;min-height:0;display:grid;place-items:center}
+/* the camera's window: the photo zooms and pans inside it */
+.cam__win{
+  position:relative;
+  width:min(100cqw,480px,calc((100cqh - 214px) * .75));
+  overflow:hidden;
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.7);
+}
+.item--wide .cam__win{width:min(100cqw,560px,calc((100cqh - 214px) * 1.3333))}
+@media (min-width:481px){
+  .cam__win{border-radius:16px}
+}
+
+.frame{
+  position:relative;
+  container-type:inline-size;
+  aspect-ratio:3 / 4;
+  touch-action:manipulation;
+  -webkit-user-select:none;
+  user-select:none;
+  -webkit-touch-callout:none;
+  cursor:pointer;
+  transform-origin:var(--kx,50%) var(--ky,50%);
+  scale:1.32; /* arrives close in on the brand, then pulls back */
+}
+.item--wide .frame{aspect-ratio:4 / 3}
+.frame img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  background:#1a1a22;
+}
+.over{position:absolute;inset:0;pointer-events:none}
+/* the camera: a pull-back on arrival, then a punch-in with a flash on the
+   punchline's beat. It settles at exactly 1x, so words near the edge stay
+   on screen. */
+.item.is-on .frame{
+  animation:camIn 1.1s cubic-bezier(.16,.84,.3,1) both,
+            punch .65s var(--ease-soft) both;
+  animation-delay:0s,calc(var(--ki,1) * var(--beat) + var(--lead));
+}
+@keyframes camIn{0%{scale:1.32}100%{scale:1}}
+@keyframes punch{0%{transform:none}32%{transform:scale(1.15) rotate(-1.2deg)}100%{transform:none}}
+.flash{
+  position:absolute;
+  inset:0;
+  z-index:6;
+  background:#fff;
+  opacity:0;
+  pointer-events:none;
+}
+.item.is-on .flash{
+  animation:flash .55s ease-out forwards;
+  animation-delay:calc(var(--ki,1) * var(--beat) + var(--lead));
+}
+@keyframes flash{0%{opacity:.55}100%{opacity:0}}
+
+.reel__meta{
+  flex:none;
+  height:calc(158px + env(safe-area-inset-bottom,0px));
+  padding:0 74px calc(16px + env(safe-area-inset-bottom,0px)) 16px;
+  display:flex;
+  flex-direction:column;
+  justify-content:flex-end;
+  gap:5px;
+  text-shadow:0 1px 3px rgba(0,0,0,.6);
+}
+.reel__meta p{margin:0}
+.reel__user{display:flex;align-items:center;gap:9px;font-weight:600;font-size:15px}
+.avatar{ /* a story ring round the panda */
+  width:34px;
+  height:34px;
+  display:grid;
+  place-items:center;
+  border:2px solid transparent;
+  border-radius:50%;
+  background:linear-gradient(#fff,#fff) padding-box,conic-gradient(#FFD21F,#FF4FA3,#8B5CF6,#FFD21F) border-box;
+  font-size:18px;
+  text-shadow:none;
+}
+.reel__audio{
+  overflow:hidden;
+  white-space:nowrap;
+  font-size:12.5px;
+  color:rgba(255,255,255,.86);
+  -webkit-mask-image:linear-gradient(90deg,#000 78%,transparent);
+  mask-image:linear-gradient(90deg,#000 78%,transparent);
+}
+.reel__audio span{display:inline-block}
+.item.is-on .reel__audio span{animation:marquee 11s linear infinite}
+@keyframes marquee{to{transform:translateX(-50%)}}
+
+/* the rail, Reels-style: like, play it again, the basket, a spinning record */
+.rail{
+  position:absolute;
+  right:10px;
+  bottom:calc(16px + env(safe-area-inset-bottom,0px));
+  z-index:3;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  gap:6px;
+}
+.rail__btn{
+  position:relative;
+  width:44px;
+  height:44px;
+  display:grid;
+  place-items:center;
+  border:0;
+  border-radius:50%;
+  background:none;
+  color:#fff;
+  cursor:pointer;
+  filter:drop-shadow(0 1px 3px rgba(0,0,0,.55));
+  transition:transform .2s var(--ease-pop);
+}
+.rail__btn:active{transform:scale(.86)}
+.rail__btn svg{width:29px;height:29px;overflow:visible}
+.like path{fill:transparent;stroke:#fff;stroke-width:2;transition:fill .2s,stroke .2s}
+.like[aria-pressed="true"] path{fill:#FF3B6B;stroke:#FF3B6B}
+.like.is-popping svg{animation:likePop .45s var(--ease-pop)}
+@keyframes likePop{0%{scale:.6}60%{scale:1.35}100%{scale:1}}
+.basket{font-size:25px;line-height:1}
+.basket__n{
+  position:absolute;
+  top:2px;
+  right:-2px;
+  min-width:19px;
+  height:19px;
+  padding:0 5px;
+  border-radius:10px;
+  background:#FF3B6B;
+  color:#fff;
+  font-family:var(--font-util);
+  font-size:11px;
+  font-weight:700;
+  line-height:19px;
+}
+.basket.is-bumping{animation:bump .5s var(--ease-pop)}
+@keyframes bump{0%{scale:1}35%{scale:1.4;rotate:-12deg}100%{scale:1;rotate:0deg}}
+.disc{
+  width:34px;
+  height:34px;
+  margin-top:4px;
+  display:grid;
+  place-items:center;
+  border:2px solid rgba(255,255,255,.8);
+  border-radius:50%;
+  background:repeating-radial-gradient(circle,#111 0 2px,#2a2a2a 2px 4px);
+  font-size:15px;
+}
+.item.is-on .disc{animation:spin 4s linear infinite}
+
+/* live reactions in the reel's mood, floating up the right edge */
+.react{
+  position:absolute;
+  right:14px;
+  bottom:calc(196px + env(safe-area-inset-bottom,0px));
+  z-index:4;
+  width:50px;
+  height:0;
+  pointer-events:none;
+}
+.rx{
+  position:absolute;
+  bottom:0;
+  left:50%;
+  line-height:1;
+  animation:rx 2.8s cubic-bezier(.2,.6,.4,1) forwards;
+}
+@keyframes rx{
+  0%{opacity:0;transform:translate(-50%,0) scale(.3)}
+  12%{opacity:1;transform:translate(-50%,-22px) scale(1)}
+  100%{opacity:0;transform:translate(calc(-50% + var(--sx)),-250px) scale(1.15) rotate(var(--sr))}
+}
+
+/* once a reel has played through, a nudge to keep going */
+.nudge{
+  position:absolute;
+  left:50%;
+  bottom:calc(122px + env(safe-area-inset-bottom,0px));
+  z-index:2;
+  margin:0;
+  padding:5px 12px;
+  border-radius:999px;
+  background:rgba(255,255,255,.16);
+  -webkit-backdrop-filter:blur(6px);
+  backdrop-filter:blur(6px);
+  font-family:var(--font-util);
+  font-size:11px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  white-space:nowrap;
+  translate:-50% 10px;
+  opacity:0;
+  transition:opacity .4s,translate .4s var(--ease-pop);
+  pointer-events:none;
+}
+.item.is-done .nudge{opacity:1;translate:-50% 0;animation:nudgeBob 1.4s ease-in-out .4s infinite}
+@keyframes nudgeBob{0%,100%{translate:-50% 0}50%{translate:-50% -7px}}
+
+/* story bars across the top */
+.bars{
+  position:fixed;
+  z-index:20;
+  top:calc(10px + env(safe-area-inset-top,0px));
+  left:50%;
+  translate:-50% 0;
+  width:min(calc(100% - 20px),460px);
+  display:flex;
+  gap:3px;
+  pointer-events:none;
+  transition:opacity .4s;
+}
+.bars.is-hidden{opacity:0}
+.bars i{flex:1;height:3px;border-radius:2px;background:rgba(255,255,255,.32);overflow:hidden}
+.bars b{display:block;height:100%;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+.bars i.is-done b{transform:scaleX(1)}
+.bars i.is-now b{animation:fillbar var(--dur,5s) linear forwards}
+@keyframes fillbar{to{transform:scaleX(1)}}
+
+/* arrows for a mouse; a phone just swipes */
+.nav{display:none}
+@media (min-width:760px) and (hover:hover){
+  .nav{
+    position:fixed;
+    z-index:20;
+    top:50%;
+    right:max(16px,calc(50% - 340px));
+    translate:0 -50%;
+    display:flex;
+    flex-direction:column;
+    gap:10px;
+  }
+  .nav button{
+    width:46px;
+    height:46px;
+    border:0;
+    border-radius:50%;
+    background:rgba(255,255,255,.16);
+    color:#fff;
+    font-size:18px;
+    cursor:pointer;
+    transition:background .2s,transform .2s var(--ease-pop);
+  }
+  .nav button:hover{background:rgba(255,255,255,.28);transform:scale(1.06)}
+  .nav.is-light button{background:rgba(43,58,103,.1);color:var(--ink)}
+  .nav.is-light button:hover{background:rgba(43,58,103,.18)}
+}
+
+/* ============================================================
+   STICKERS — every piece sits on a zero-size anchor at its (x, y), so
+   it centres on that point and scales and turns about it. Sizes are in
+   container units, so the layout holds at any card width.
+   ============================================================ */
+.st,.em,.dd{
+  position:absolute;
+  left:calc(var(--x) * 1%);
+  top:calc(var(--y) * 1%);
+  width:0;
+  height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  rotate:calc(var(--r,0) * 1deg);
+  white-space:nowrap;
+}
+.st{z-index:3;font-size:calc(var(--fs,8) * 1cqi);line-height:1}
+.st b{
+  display:block;
+  position:relative;
+  font-weight:400;
+  color:var(--c);
+  -webkit-text-stroke:var(--sw) var(--o);
+  paint-order:stroke fill;
+}
+/* shouty cartoon caps, filled with a white sticker outline */
+.st--pop{--c:#EF2D43;--o:#fff;--sw:.2em}
+.st--pop b{
+  font-family:var(--font-pop);
+  letter-spacing:.02em;
+  padding-top:.14em;
+  text-shadow:0 .07em 0 var(--o),0 .15em .3em rgba(0,0,0,.35);
+}
+/* the reel's bold white serif */
+.st--serif{--c:#fff;--o:#151515;--sw:.1em}
+.st--serif b{
+  font-family:var(--font-serif);
+  letter-spacing:-.005em;
+  text-shadow:0 .04em .18em rgba(0,0,0,.55);
+}
+.st--bubble{--c:#fff;--o:var(--berry);--sw:.17em}
+.st--bubble b{
+  font-family:var(--font-bubble);
+  text-shadow:0 .08em .22em rgba(0,0,0,.32);
+}
+/* Poster type: a gradient fill, an edge, and a stacked 3D extrusion. Two
+   copies of the word, because a gradient clipped to text can't also carry a
+   stroke: the back one (<i>) is the edge and depth, the front (<u>) the fill.
+   The script builds both copies from the word, so the markup stays plain. */
+.st--fx b{-webkit-text-stroke:0;font-family:var(--font-pop)}
+.st--fx i{
+  position:absolute;
+  inset:0;
+  padding:inherit;
+  font-style:normal;
+  color:var(--edge,#fff);
+  -webkit-text-stroke:var(--ew,.16em) var(--edge,#fff);
+  text-shadow:
+    .02em .025em 0 var(--ex,#7A0026),.04em .05em 0 var(--ex,#7A0026),
+    .06em .075em 0 var(--ex,#7A0026),.08em .1em 0 var(--ex,#7A0026),
+    .1em .125em .02em var(--ex,#7A0026),0 .2em .4em rgba(0,0,0,.4);
+}
+.st--fx u{
+  position:relative;
+  text-decoration:none;
+  background:var(--fill,var(--blush-fill));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+/* neon tubing, for the spicy one */
+.st--neon b{
+  font-family:var(--font-neon);
+  -webkit-text-stroke:0;
+  color:#FFF0F4;
+  padding:0 .1em;
+  text-shadow:0 0 .03em #fff,0 0 .1em var(--g),0 0 .22em var(--g),0 0 .45em var(--g),0 0 .8em var(--g);
+}
+/* a tender script, haloed so it holds up over a busy shelf */
+.st--script b{
+  font-family:var(--font-vibes);
+  -webkit-text-stroke:var(--sw,0) var(--c,#fff); /* a hair of stroke thickens a thin script */
+  color:var(--c,#fff);
+  padding:0 .12em;
+  text-shadow:0 0 .04em var(--o),0 0 .08em var(--o),0 0 .13em var(--o),0 .05em .25em rgba(0,0,0,.6);
+}
+/* a camera's record light */
+.st--rec b{
+  font-family:var(--font-util);
+  font-weight:700;
+  letter-spacing:.14em;
+  -webkit-text-stroke:0;
+  color:#fff;
+  text-shadow:0 1px 2px rgba(0,0,0,.75);
+}
+.st--rec b::before{
+  content:"";
+  display:inline-block;
+  width:.66em;
+  height:.66em;
+  margin-right:.4em;
+  border-radius:50%;
+  background:#FF2D2D;
+  box-shadow:0 0 .4em #FF2D2D;
+  vertical-align:-.02em;
+  animation:rec 1.1s steps(1,end) infinite;
+}
+@keyframes rec{50%{opacity:0}}
+
+/* face swaps, for stickers that keep their shape but change their voice */
+.f-pop b{font-family:var(--font-pop);padding-top:.14em}
+.f-bubble b{font-family:var(--font-bubble)}
+.f-filmy b{font-family:var(--font-filmy)}
+.f-drip b{font-family:var(--font-drip)}
+.f-soft b{font-family:var(--font-soft);font-weight:600}
+.f-neon b{font-family:var(--font-neon)}
+/* a price sticker slapped over a word on the pack */
+.st--tag{filter:drop-shadow(0 .03em .06em rgba(0,0,0,.4)) drop-shadow(0 .1em .16em rgba(0,0,0,.25))}
+.st--tag b{
+  font-family:var(--font-bubble);
+  -webkit-text-stroke:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-width:calc(var(--w,0) * 1cqi);
+  min-height:calc(var(--h,0) * 1cqi);
+  padding:.08em .3em 0;
+  background:var(--bg,#fff);
+  border-radius:.14em;
+  clip-path:polygon(0 0,calc(100% - .34em) 0,100% .34em,100% 100%,0 100%);
+}
+.st--tag b::after{ /* the corner that's starting to peel */
+  content:"";
+  position:absolute;
+  top:0;
+  right:0;
+  width:.34em;
+  height:.34em;
+  background:linear-gradient(225deg,transparent 50%,#DCD3C6 50%);
+}
+.st--hand b{
+  font-family:var(--font-hand);
+  font-weight:700;
+  -webkit-text-stroke:0;
+  color:var(--c,#fff);
+  text-shadow:0 1px 0 rgba(0,0,0,.35),0 .06em .32em rgba(0,0,0,.7);
+}
+
+.em{
+  z-index:4;
+  font-size:calc(var(--fs,9) * 1cqi);
+  line-height:1;
+  filter:drop-shadow(0 .05em .08em rgba(0,0,0,.3));
+}
+.dd{z-index:2}
+.dd svg{
+  flex:none;
+  width:calc(var(--w,16) * 1cqi);
+  max-width:none; /* the anchor is zero-wide; the global 100% cap would collapse it */
+  overflow:visible;
+  filter:drop-shadow(0 1px 1.5px rgba(0,0,0,.4));
+}
+.dd .ln,.dd .dot{
+  fill:none;
+  stroke:var(--c,#fff);
+  stroke-width:var(--lw,5);
+  stroke-linecap:round;
+  stroke-linejoin:round;
+}
+.dd .ln{stroke-dasharray:1;stroke-dashoffset:1}
+.dd .dot{stroke-dasharray:0 .05}
+.dd .fill{fill:var(--c,#fff)}
+.dd .o{fill:rgba(255,255,255,.24);stroke:var(--c,#fff);stroke-width:var(--lw,4)}
+.dd .ln2{fill:none;stroke:var(--c,#fff);stroke-width:var(--lw,5);stroke-linecap:round;stroke-linejoin:round}
+.dd .dash{
+  fill:none;
+  stroke:var(--c,#fff);
+  stroke-width:var(--lw,2.4);
+  stroke-linecap:round;
+  stroke-dasharray:.022 .016;
+}
+
+/* the brand on the pack is the punchline, so it gets a shine */
+.key{
+  position:absolute;
+  left:calc(var(--x) * 1%);
+  top:calc(var(--y) * 1%);
+  width:calc(var(--w) * 1%);
+  height:calc(var(--h) * 1%);
+  overflow:hidden;
+  border-radius:8px;
+  z-index:1;
+}
+.key::after{
+  content:"";
+  position:absolute;
+  top:-40%;
+  bottom:-40%;
+  left:0;
+  width:42%;
+  background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,255,255,.85) 50%,rgba(255,255,255,0) 100%);
+  rotate:14deg;
+  translate:-160% 0;
+}
+
+/* --- the sequence: words arrive, the brand shines, then the doodles ---
+   --i is each piece's beat; --dl turns it into a delay. */
+.st,.em,.dd,.key,.paste{--dl:calc(var(--i,0) * var(--beat) + var(--lead))}
+
+/* a photo pasted over one printed on the pack, with the box's gloss on top */
+.paste{
+  position:absolute;
+  left:calc(var(--x) * 1%);
+  top:calc(var(--y) * 1%);
+  width:calc(var(--w) * 1%);
+  height:calc(var(--h) * 1%);
+  z-index:1;
+  background-size:cover;
+  background-position:50% 40%;
+  border-radius:2px;
+  box-shadow:0 0 0 1px rgba(0,0,0,.1);
+  opacity:0;
+}
+.paste::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(115deg,rgba(255,255,255,.24) 0%,rgba(255,255,255,0) 38%,rgba(255,255,255,0) 72%,rgba(255,255,255,.12) 100%);
+}
+.item.is-on .paste{animation:paste .6s var(--ease-pop) both;animation-delay:var(--dl)}
+@keyframes paste{0%{opacity:0;scale:1.3;rotate:-5deg}100%{opacity:1;scale:1;rotate:0deg}}
+.st,.em,.dd{opacity:0}
+.item.is-on .st{
+  animation:slap .52s var(--ease-pop) both;
+  animation-delay:var(--dl);
+}
+@keyframes slap{
+  0%{opacity:0;scale:2.3;rotate:calc(var(--r,0) * 1deg + 16deg)}
+  55%{opacity:1;scale:.9}
+  100%{opacity:1;scale:1;rotate:calc(var(--r,0) * 1deg)}
+}
+/* how a word arrives depends on what it's saying */
+.item.is-on .st.in-neon{ /* a sign stuttering on, then buzzing now and then */
+  animation:neonOn 1.2s steps(1,end) both,buzz 7s linear infinite;
+  animation-delay:var(--dl),calc(var(--dl) + 2s);
+}
+@keyframes neonOn{0%{opacity:0}12%{opacity:.9}18%{opacity:.1}30%{opacity:1}37%{opacity:.3}48%,100%{opacity:1}}
+@keyframes buzz{0%,90%,100%{opacity:1}91%{opacity:.45}92.5%{opacity:1}94%{opacity:.7}95%{opacity:1}}
+.item.is-on .st.in-slide{animation:slideIn .75s var(--ease-pop) both;animation-delay:var(--dl)}
+@keyframes slideIn{
+  0%{opacity:0;transform:translateX(-46cqi) skewX(-26deg)}
+  60%{opacity:1;transform:translateX(3cqi) skewX(9deg)}
+  100%{opacity:1;transform:none}
+}
+.item.is-on .st.in-drip{animation:dripIn .95s var(--ease-soft) both;animation-delay:var(--dl)}
+@keyframes dripIn{ /* drops in heavy and settles, like honey off a spoon */
+  0%{opacity:0;transform:translateY(-16cqi) scaleY(1.4)}
+  55%{opacity:1;transform:translateY(1.6cqi) scaleY(.86)}
+  80%{transform:translateY(-.5cqi) scaleY(1.05)}
+  100%{opacity:1;transform:none}
+}
+.item.is-on .st.in-stretch{animation:stretchIn .85s var(--ease-soft) both;animation-delay:var(--dl)}
+@keyframes stretchIn{
+  0%{opacity:0;scale:.2 1}
+  45%{opacity:1;scale:1.45 .82}
+  72%{scale:.9 1.08}
+  100%{opacity:1;scale:1}
+}
+.item.is-on .st.in-squeeze{animation:fadeIn .3s ease both;animation-delay:var(--dl)}
+.item.is-on .st.in-squeeze b{animation:squeeze 1.4s var(--ease-soft) both;animation-delay:var(--dl)}
+@keyframes squeeze{0%{letter-spacing:.7em}100%{letter-spacing:-.02em}} /* the letters come closer */
+.item.is-on .st.in-write{animation:fadeIn .2s ease both;animation-delay:var(--dl)}
+.item.is-on .st.in-write b{animation:write 1.3s var(--ease-soft) both;animation-delay:var(--dl)}
+@keyframes write{
+  0%{clip-path:inset(-50% 100% -50% -10%)}
+  100%{clip-path:inset(-50% -10% -50% -10%)}
+}
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+
+.item.is-on .em{
+  animation:pop .6s var(--ease-pop) both,wiggle 3.2s ease-in-out infinite;
+  animation-delay:var(--dl),calc(var(--dl) + 700ms);
+}
+.item.is-on .dd{
+  animation:pop .45s var(--ease-pop) both;
+  animation-delay:var(--dl);
+}
+.item.is-on .dd--stamp{animation-name:stamp}
+@keyframes stamp{0%{opacity:0;scale:2.1}55%{opacity:1;scale:.88}100%{opacity:1;scale:1}}
+.item.is-on .dd .ln{
+  stroke-dashoffset:0;
+  transition:stroke-dashoffset .8s var(--ease-soft);
+  transition-delay:calc(var(--dl) + 80ms);
+}
+.item.is-on .dd--tw{
+  animation:pop .45s var(--ease-pop) both,twinkle 2.4s ease-in-out infinite;
+  animation-delay:var(--dl),calc(var(--dl) + 500ms);
+}
+.item.is-on .dd--spin svg{animation:spin 14s linear infinite}
+.item.is-on .dd--drift svg{animation:floatX 7s ease-in-out infinite}
+.item.is-on .key::after{
+  animation:shine 1.05s var(--ease-soft) both;
+  animation-delay:var(--dl);
+}
+@keyframes pop{0%{opacity:0;scale:0}100%{opacity:1;scale:1}}
+@keyframes wiggle{
+  0%,100%{rotate:calc(var(--r,0) * 1deg - 7deg)}
+  50%{rotate:calc(var(--r,0) * 1deg + 7deg)}
+}
+@keyframes twinkle{0%,100%{scale:1}50%{scale:.55}}
+@keyframes spin{to{rotate:360deg}}
+@keyframes floatX{0%,100%{translate:-9% 0}50%{translate:9% 0}}
+@keyframes shine{0%{translate:-160% 0}100%{translate:360% 0}}
+
+/* parts inside a doodle that keep moving: fizz, hearts, notes, flames, tails */
+.dd .bub,.dd .fh,.dd .nt,.dd .fl,.dd .tw2,.dd .wag{transform-box:fill-box;transform-origin:50% 50%}
+.dd .fl{transform-origin:50% 100%}
+.dd .wag{transform-origin:50% 0%}
+.item.is-on .dd .bub{animation:rise 2.6s ease-in infinite}
+.item.is-on .dd .fh{animation:rise 3.4s ease-in-out infinite}
+@keyframes rise{
+  0%{transform:translateY(0) scale(.6);opacity:0}
+  20%{opacity:1}
+  100%{transform:translateY(-40px) scale(1.05);opacity:0}
+}
+.item.is-on .dd .nt{animation:bob 1.15s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-9deg)}50%{transform:translateY(-8px) rotate(9deg)}}
+.item.is-on .dd .fl{animation:flick .85s ease-in-out infinite}
+@keyframes flick{
+  0%,100%{transform:scale(1,1) skewX(0)}
+  33%{transform:scale(.94,1.13) skewX(-5deg)}
+  66%{transform:scale(1.05,.92) skewX(4deg)}
+}
+.item.is-on .dd .tw2{animation:twinkle 2s ease-in-out infinite}
+.item.is-on .dd .wag{animation:wag 2.2s ease-in-out infinite}
+@keyframes wag{0%,100%{transform:rotate(-9deg)}50%{transform:rotate(11deg)}}
+.item.is-on .dd--ants .dash{animation:ants 3s linear infinite}
+@keyframes ants{to{stroke-dashoffset:-.076}}
+
+/* a card buried in the pile, or off screen, stops animating */
+.item.is-away .over,.item.is-away .over *{animation-play-state:paused}
+
+/* ============================================================
+   MOOD LIGHTING — a few lines change the light on their photo
+   ============================================================ */
+.frame::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  z-index:0; /* under every sticker, over the photo */
+  border-radius:2px;
+  pointer-events:none;
+  opacity:0;
+  transition:opacity 1.4s var(--ease-soft) .3s;
+}
+.item.is-on .frame::after{opacity:1}
+.item[data-mood="spicy"] .frame::after{
+  background:radial-gradient(120% 95% at 50% 55%,rgba(255,30,77,0) 38%,rgba(120,0,30,.62) 100%);
+  mix-blend-mode:multiply;
+}
+.item[data-mood="sunny"] .frame::after{
+  background:radial-gradient(75% 50% at 86% 6%,rgba(255,222,110,.8),rgba(255,222,110,0) 72%);
+  mix-blend-mode:screen;
+}
+.item[data-mood="cozy"] .frame::after{
+  background:radial-gradient(130% 100% at 50% 50%,rgba(255,255,255,0) 52%,rgba(224,238,255,.6) 100%);
+  mix-blend-mode:screen;
+}
+
+/* the floaty layer drifts a little against the photo as the card arrives */
+.em,.dd{translate:0 calc(var(--p,0) * var(--z,22) * -1px)}
+
+/* double-tap heart, Instagram-style */
+.tapheart{
+  position:absolute;
+  width:0;
+  height:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  z-index:6;
+  pointer-events:none;
+}
+.tapheart svg{
+  flex:none;
+  width:30cqi;
+  max-width:none;
+  overflow:visible;
+  filter:drop-shadow(0 6px 14px rgba(180,35,92,.45));
+  animation:tapheart .95s var(--ease-soft) forwards;
+}
+@keyframes tapheart{
+  0%{scale:0;opacity:0}
+  15%{scale:1.18;opacity:1}
+  30%{scale:.94}
+  45%{scale:1.04}
+  75%{scale:1;opacity:1;translate:0 0}
+  100%{scale:.75;opacity:0;translate:0 -40%}
+}
+
+/* burst hearts, as on the main page */
+.burst{
+  position:fixed;
+  z-index:40;
+  pointer-events:none;
+  font-size:22px;
+  animation:burst 1.5s var(--ease-soft) forwards;
+}
+@keyframes burst{
+  0%{transform:translate(-50%,-50%) scale(.4);opacity:1}
+  100%{transform:translate(calc(-50% + var(--bx)),calc(-50% + var(--by))) scale(1.15) rotate(var(--br));opacity:0}
+}
+
+/* ============================================================
+   COUPONS — what she gets at the till: tear-off tickets for real
+   things, stamped when she redeems one, so a screenshot is the claim
+   ============================================================ */
+.coupons{text-align:center;padding-top:clamp(48px,8vh,80px)}
+.coupons__lede{
+  max-width:34ch;
+  margin:12px auto 0;
+  font-size:clamp(15.5px,2.2vw,17.5px);
+  line-height:1.5;
+}
+.coupons__lede b{color:var(--berry);font-weight:600}
+.coupons__likes{
+  margin:10px 0 0;
+  font-family:var(--font-hand);
+  font-size:17px;
+  color:var(--ink-soft);
+}
+.coupons__likes b{color:var(--berry)}
+.coupons__list{
+  list-style:none;
+  margin:26px auto 0;
+  padding:0;
+  width:min(400px,100%);
+  display:grid;
+  gap:18px;
+  text-align:left;
+}
+/* the shadow sits on the outer box, the ticket shape on the inner one,
+   because a mask would cut a shadow off along with the notches */
+.coupon{
+  position:relative;
+  rotate:var(--tilt,0deg);
+  filter:drop-shadow(0 2px 2px rgba(43,58,103,.08)) drop-shadow(0 10px 16px rgba(43,58,103,.14));
+}
+.coupon__card{
+  --stub:78px;
+  --notch:11px;
+  position:relative;
+  display:grid;
+  grid-template-columns:var(--stub) 1fr;
+  min-height:114px;
+  border-radius:12px;
+  background:var(--paper-c,var(--blush));
+  -webkit-mask:
+    radial-gradient(circle at var(--stub) 0,#0000 var(--notch),#000 calc(var(--notch) + .5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--stub) 100%,#0000 var(--notch),#000 calc(var(--notch) + .5px)) bottom / 100% 51% no-repeat;
+  mask:
+    radial-gradient(circle at var(--stub) 0,#0000 var(--notch),#000 calc(var(--notch) + .5px)) top / 100% 51% no-repeat,
+    radial-gradient(circle at var(--stub) 100%,#0000 var(--notch),#000 calc(var(--notch) + .5px)) bottom / 100% 51% no-repeat;
+}
+.coupon__stub{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:6px;
+  border-right:2px dashed rgba(43,58,103,.28); /* the perforation */
+}
+.coupon__emoji{font-size:34px;line-height:1}
+.coupon__no{
+  font-family:var(--font-util);
+  font-size:10px;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.coupon__body{
+  position:relative;
+  padding:14px 16px 14px 16px;
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  transition:translate .45s var(--ease-pop),rotate .45s var(--ease-pop);
+}
+.coupon__title{
+  margin:0;
+  font-family:var(--font-pop);
+  font-size:19px;
+  letter-spacing:.02em;
+  line-height:1.05;
+  padding-top:.14em;
+  color:var(--ink);
+}
+.coupon__fine{
+  margin:0;
+  font-family:var(--font-util);
+  font-size:11.5px;
+  line-height:1.45;
+  color:#4a4f68;
+}
+.coupon__row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:auto;padding-top:6px}
+.coupon__btn{
+  margin-left:auto;
+  min-height:36px;
+  padding:6px 16px;
+  border:0;
+  border-radius:999px;
+  background:var(--berry);
+  color:#fff;
+  font-family:var(--font-util);
+  font-size:11px;
+  font-weight:700;
+  letter-spacing:.14em;
+  text-transform:uppercase;
+  cursor:pointer;
+  box-shadow:0 3px 0 #7E1641;
+  transition:transform .12s var(--ease-soft),box-shadow .12s var(--ease-soft),background .2s;
+}
+.coupon__btn:active{transform:translateY(2px);box-shadow:0 1px 0 #7E1641}
+.coupon__btn.is-arming{background:var(--rose);animation:arm .5s var(--ease-pop)}
+@keyframes arm{0%{scale:1}40%{scale:1.12}100%{scale:1}}
+.coupon__btn[disabled]{background:#9AA0B8;box-shadow:none;cursor:default}
+.coupon__proof{
+  margin:0;
+  font-family:var(--font-util);
+  font-size:10.5px;
+  line-height:1.4;
+  color:var(--berry);
+}
+/* the rubber stamp */
+.coupon__stamp{
+  position:absolute;
+  right:14px;
+  top:50%;
+  margin:0;
+  padding:4px 10px 2px;
+  border:3px double #D7193B;
+  border-radius:8px;
+  font-family:var(--font-pop);
+  font-size:22px;
+  letter-spacing:.06em;
+  color:#D7193B;
+  mix-blend-mode:multiply;
+  pointer-events:none;
+  translate:0 -50%;
+  rotate:-14deg;
+  opacity:0;
+}
+/* redeemed: the ticket tears along the perforation and gets stamped */
+.coupon.is-redeemed .coupon__body{translate:7px 2px;rotate:1.4deg}
+.coupon.is-redeemed .coupon__stub{border-right-style:dotted}
+.coupon.is-redeemed .coupon__stamp{opacity:.88;animation:stamp .5s cubic-bezier(.3,1.6,.5,1) both}
+.coupon.is-redeemed .coupon__btn{display:none}
+@keyframes stamp{
+  0%{opacity:0;scale:2.4;rotate:-4deg}
+  60%{opacity:.95;scale:.92}
+  100%{opacity:.88;scale:1;rotate:-14deg}
+}
+/* the mystery one, locked until she has liked every reel */
+.coupon--mystery .coupon__card{background:linear-gradient(135deg,#FFF3B0 0%,#FFD86B 55%,#FFB547 100%)}
+.coupon__meter{
+  height:6px;
+  margin-top:4px;
+  border-radius:3px;
+  background:rgba(43,58,103,.14);
+  overflow:hidden;
+}
+.coupon__meter b{display:block;height:100%;width:var(--got,0%);background:var(--berry);border-radius:inherit;transition:width .6s var(--ease-soft)}
+.coupon--mystery.is-locked .coupon__emoji{filter:grayscale(1) opacity(.55)}
+.coupon--mystery:not(.is-locked) .coupon__meter{display:none}
+.coupon--mystery.is-unlocking .coupon__card{animation:unlock .7s var(--ease-pop)}
+@keyframes unlock{0%,100%{rotate:0deg}20%{rotate:-3deg}40%{rotate:3deg}60%{rotate:-2deg}80%{rotate:1deg}}
+.toast{
+  position:fixed;
+  left:50%;
+  bottom:calc(210px + env(safe-area-inset-bottom,0px));
+  z-index:40;
+  max-width:calc(100% - 32px);
+  padding:10px 16px;
+  border-radius:14px;
+  background:rgba(255,255,255,.96);
+  color:var(--ink);
+  font-size:14px;
+  font-weight:600;
+  text-align:center;
+  box-shadow:0 12px 30px -10px rgba(0,0,0,.5);
+  translate:-50% 20px;
+  opacity:0;
+  transition:opacity .3s,translate .45s var(--ease-pop);
+  pointer-events:none;
+}
+.toast.is-up{opacity:1;translate:-50% 0}
+.coupons__terms{
+  margin:22px 0 0;
+  font-family:var(--font-util);
+  font-size:11px;
+  letter-spacing:.1em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+
+/* ============================================================
+   SIGNOFF
+   ============================================================ */
+.signoff{text-align:center;padding:clamp(56px,9vw,96px) 0 110px}
+.signoff__lead{
+  margin:0;
+  font-size:clamp(21px,3.6vw,28px);
+  letter-spacing:-.02em;
+  line-height:1.25;
+}
+.signoff__from{
+  margin:8px 0 0;
+  font-family:var(--font-script);
+  font-size:clamp(38px,8vw,64px);
+  color:var(--berry);
+  font-weight:400;
+  line-height:1.1;
+}
+.signoff__math{margin:24px 0 0;font-size:26px;letter-spacing:.12em}
+.math{
+  border:0;
+  background:none;
+  padding:8px 12px;
+  font-size:inherit;
+  letter-spacing:inherit;
+  cursor:pointer;
+  border-radius:14px;
+  transition:transform .25s var(--ease-pop);
+}
+.math:hover{transform:scale(1.12)}
+.math:active{transform:scale(.95)}
+
+/* ============================================================
+   MOTION PREFERENCES — everything lands in its final place at once
+   ============================================================ */
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    animation-duration:.001ms !important;
+    animation-iteration-count:1 !important;
+    animation-delay:0s !important;
+    transition-duration:.001ms !important;
+    transition-delay:0s !important;
+  }
+  .drift{display:none}
+  .rise{opacity:1;translate:0 0}
+  .em,.dd{translate:none}
+  .stage,.reel__bg{transform:none !important;opacity:1 !important}
+  .item .frame{scale:1}
+  .item .st,.item .em,.item .dd,.item .paste{opacity:1}
+  .item .dd .ln{stroke-dashoffset:0}
+}
+</style>
+</head>
+<body>
+
+<main class="reels" id="reels" tabindex="-1">
+
+  <!-- ============ THE COVER ============ -->
+  <section class="slide slide--fit cover paper" id="cover" aria-label="Aisle be yours">
+    <div class="sky" id="sky" aria-hidden="true"></div>
+    <header class="cover__in">
+    <p class="eyebrow rise">A very romantic grocery run</p>
+    <h1 class="hero__name rise">
+      <span class="hero__to">Sloth Bear,</span>
+      <span class="hero__pun">aisle be yours</span>
+    </h1>
+    <p class="hero__aside rise">(get it? aisle… I’ll… there are twelve more of these.)</p>
+    <p class="hero__sub rise">
+      Everyone else in those aisles saw groceries.<br>
+      I saw <b>twelve ways</b> to flirt with you.
+    </p>
+    <p class="hero__hint rise"><span aria-hidden="true">💗</span> double-tap the ones that get you</p>
+
+    <!-- the sloth bear, out shopping -->
+    <svg class="bear rise" viewBox="0 0 200 200" role="img" aria-label="A cute sloth bear waving, holding a shopping basket with a heart in it">
+      <circle cx="46" cy="38" r="18" fill="#4A3535"/>
+      <circle cx="154" cy="38" r="18" fill="#4A3535"/>
+      <circle cx="46" cy="38" r="8.5" fill="#6B4B4B"/>
+      <circle cx="154" cy="38" r="8.5" fill="#6B4B4B"/>
+      <path fill="#4A3535" d="M100 18c-34 0-58 20-62 48-3 20 2 38 9 53-9 11-12 25-9 38 5 18 27 29 62 29s57-11 62-29c3-13 0-27-9-38 7-15 12-33 9-53-4-28-28-48-62-48z"/>
+      <ellipse cx="100" cy="76" rx="50" ry="44" fill="var(--bear)"/>
+      <ellipse cx="100" cy="146" rx="46" ry="42" fill="var(--bear)"/>
+      <path fill="var(--bear-cream)" d="M100 118c-13 0-22 7-22 15 0 7 7 11 14 13l-4 22h24l-4-22c7-2 14-6 14-13 0-8-9-15-22-15z"/>
+      <ellipse cx="100" cy="90" rx="25" ry="19" fill="var(--bear-cream)"/>
+      <ellipse cx="100" cy="82" rx="8" ry="6" fill="#2E2020"/>
+      <path d="M100 88v6M100 94c-4 0-6-2-6-4M100 94c4 0 6-2 6-4" stroke="#2E2020" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      <g class="bear__eye"><circle cx="82" cy="66" r="5.5" fill="#1A1010"/><circle cx="83.6" cy="64" r="2" fill="#fff"/></g>
+      <g class="bear__eye"><circle cx="118" cy="66" r="5.5" fill="#1A1010"/><circle cx="119.6" cy="64" r="2" fill="#fff"/></g>
+      <ellipse cx="66" cy="82" rx="8" ry="5" fill="var(--rose)" opacity=".5"/>
+      <ellipse cx="134" cy="82" rx="8" ry="5" fill="var(--rose)" opacity=".5"/>
+      <g class="bear__arm">
+        <ellipse cx="60" cy="140" rx="15" ry="24" fill="#2E2020" transform="rotate(-16 60 140)"/>
+        <path d="M50 122c-1-5-1-9 1-11M56 119c-1-5-1-9 1-11M62 118c-1-5-1-8 1-10" stroke="var(--bear-cream)" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+      </g>
+      <ellipse cx="140" cy="142" rx="15" ry="24" fill="#2E2020" transform="rotate(14 140 142)"/>
+      <!-- the basket: a heart and an orange peeking over the rim -->
+      <path d="M82 157c0-16 36-16 36 0" stroke="#9A6A3F" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+      <circle cx="87" cy="155" r="7" fill="#F59E0B"/>
+      <path d="M87 148.5c1-2 3-3 5-3" stroke="#3F7D3A" stroke-width="2" stroke-linecap="round" fill="none"/>
+      <path d="M104 160c-7-5-12-8-12-13a6 6 0 0 1 12-2.5 6 6 0 0 1 12 2.5c0 5-5 8-12 13z" fill="var(--rose)"/>
+      <path d="M73 156h54l-6 27H79z" fill="#E9B97F" stroke="#9A6A3F" stroke-width="2.5" stroke-linejoin="round"/>
+      <path d="M76 165h48M78 174h44M89 156l1.5 27M100 156v27M111 156l-1.5 27" stroke="#9A6A3F" stroke-width="1.8" opacity=".65"/>
+    </svg>
+
+    <button class="cue rise" id="start" type="button"><span class="cue__chev" aria-hidden="true">↑</span>swipe up · 12 reels</button>
+    </header>
+  </section>
+
+  <!-- ============================================================
+       THE REELS
+       Each sticker: --x/--y centre (% of the photo), --r turn (deg),
+       --fs size (% of the photo's width), --i its beat in the sequence.
+       .key marks the brand on the pack, the word the photo says for us.
+       ============================================================ -->
+
+  <!-- 01 · You are FANTA-stic! — bubbly: a comic POP, and fizz rising -->
+  <section class="slide slide--fit reel item item--wide" data-id="fanta" data-react="🤩 🫧 🧡 ✨" aria-roledescription="reel" aria-label="Reel 1 of 12: You are Fanta-stic!">
+    <div class="reel__bg" style="background-image:url(img/blur/fanta.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 01</b> · cold drinks</span><span>01 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/fanta.jpg" width="1440" height="1080" decoding="async" alt="A pack of Fanta on the shelf. Together the stickers and the logo say: You are Fanta-stic!">
+      <div class="over" aria-hidden="true">
+        <span class="st st--serif" style="--x:26;--y:31;--r:-6;--fs:9.5;--i:0;--o:#3B1D05;--sw:.06em"><b>You are</b></span>
+        <span class="key" style="--x:21;--y:41;--w:37;--h:23;--i:1"></span>
+        <i class="dd" data-d="burst" style="--x:72;--y:55;--w:29;--r:8;--i:2;--c:#FFE14D;--lw:3.2;--z:6"></i>
+        <span class="st st--fx f-pop" style="--x:72;--y:56;--r:5;--fs:11.5;--i:2.2;--fill:var(--sunny);--ex:#8A2E00"><b>stic!</b></span>
+        <i class="dd" data-d="fizz" style="--x:91;--y:49;--w:8;--i:3;--z:30"></i>
+        <i class="dd" data-d="fizz" style="--x:6;--y:55;--w:6.5;--i:3.4;--z:20"></i>
+        <span class="em" style="--x:88;--y:19;--fs:9;--r:12;--i:4;--z:34">🤩</span>
+        <span class="em" style="--x:11;--y:83;--fs:7.5;--r:-14;--i:4.6;--z:18">🎉</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ fizzy feelings · boo boo 🐼 · aisle 01 · ♪ fizzy feelings · boo boo 🐼 · aisle 01 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 1 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 02 · My feelings for you are veryy REAL! — sincere: verified, 100% -->
+  <section class="slide slide--fit reel item" data-id="real" data-react="🥺 💯 💗 🫶" aria-roledescription="reel" aria-label="Reel 2 of 12: My feelings for you are veryy Real!">
+    <div class="reel__bg" style="background-image:url(img/blur/real.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 02</b> · juices</span><span>02 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/real.jpg" width="1080" height="1440" decoding="async" alt="A carton of Real orange juice. Together the stickers and the logo say: My feelings for you are veryy Real!">
+      <div class="over" aria-hidden="true">
+        <span class="st st--fx f-bubble" style="--x:47;--y:8.5;--r:-4;--fs:12.5;--i:0;--fill:var(--rainbow);--ew:.22em;--ex:rgba(76,29,149,.45)"><b>My feelings</b></span>
+        <i class="dd" data-d="verified" style="--x:84.5;--y:6.5;--w:7.5;--i:.8;--z:8"></i>
+        <span class="st st--serif" style="--x:73;--y:19;--r:4;--fs:9.5;--i:1.4;--sw:.12em"><b>for you</b></span>
+        <span class="st st--serif" style="--x:62;--y:28.5;--r:-3;--fs:9.5;--i:2.2;--sw:.12em"><b>are</b></span>
+        <span class="st st--fx f-pop in-stretch" style="--x:84;--y:29;--r:-4;--fs:8.5;--i:2.8;--fill:var(--blush-fill);--ex:#8A0F45"><b>veryy</b></span>
+        <i class="dd" data-d="squiggle" style="--x:84;--y:35;--w:25;--r:-4;--i:3.5;--c:#FFE14D;--z:10"></i>
+        <span class="key" style="--x:20;--y:26;--w:35;--h:20;--i:4"></span>
+        <span class="st st--fx f-pop" style="--x:61;--y:40;--r:12;--fs:17;--i:4.8;--fill:var(--blush-fill);--ex:#8A0F45"><b>!</b></span>
+        <span class="em" style="--x:75;--y:50;--fs:10;--r:-8;--i:5.4;--z:28">💯</span>
+        <span class="em" style="--x:87;--y:64;--fs:9;--r:10;--i:6;--z:20">🥺</span>
+        <span class="em" style="--x:76;--y:79;--fs:8;--r:-6;--i:6.6;--z:16">👉👈</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ no acting, only feelings · boo boo 🐼 · aisle 02 · ♪ no acting, only feelings · boo boo 🐼 · aisle 02 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 2 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 03 · Mere HEARTS mai bas gae ho aap — filmy: poster type, cupid's arrow -->
+  <section class="slide slide--fit reel item" data-id="hearts" data-react="🥰 💘 🌹 💞" aria-roledescription="reel" aria-label="Reel 3 of 12: Mere hearts mai bas gae ho aap.">
+    <div class="reel__bg" style="background-image:url(img/blur/little-hearts.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 03</b> · biscuits</span><span>03 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/little-hearts.jpg" width="1080" height="1440" decoding="async" loading="lazy" alt="A pack of Little Hearts biscuits, with a sticker turning Little into Mere. Together they say: Mere hearts mai bas gae ho aap.">
+      <div class="over" aria-hidden="true">
+        <span class="st st--tag f-filmy" style="--x:40.5;--y:42.5;--r:-5;--fs:9.5;--w:35;--h:16.5;--i:0;--c:#D7193B"><b>Mere</b></span>
+        <span class="key" style="--x:24;--y:46;--w:35;--h:11;--i:1"></span>
+        <i class="dd" data-d="cupid" style="--x:43.5;--y:46;--w:94;--r:-47.7;--i:1.7;--c:#fff;--lw:1.4;--z:8"></i>
+        <span class="st st--fx f-filmy" style="--x:81;--y:47;--r:5;--fs:8;--i:2.5;--ew:.14em;--ex:#7A0026"><b>mai bas</b></span>
+        <span class="st st--fx f-filmy" style="--x:82;--y:55.5;--r:-3;--fs:8.5;--i:3.2;--ew:.14em;--ex:#7A0026"><b>gae ho</b></span>
+        <span class="st st--fx f-filmy" style="--x:83;--y:65;--r:4;--fs:12;--i:4;--ew:.13em;--ex:#7A0026"><b>aap</b></span>
+        <i class="dd" data-d="floathearts" style="--x:90;--y:30;--w:10;--i:4.6;--c:#FF4FA3;--z:26"></i>
+        <span class="em" style="--x:12;--y:14;--fs:9;--r:-12;--i:5.2;--z:30">🥰</span>
+        <span class="em" style="--x:13;--y:88;--fs:9;--r:-8;--i:5.8;--z:16">🌹</span>
+        <i class="dd" data-d="cat" style="--x:83;--y:87;--w:22;--r:6;--i:6.4;--z:14"></i>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ filmy violins, full volume · boo boo 🐼 · aisle 03 · ♪ filmy violins, full volume · boo boo 🐼 · aisle 03 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 3"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 3 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 04 · Will you be my HONEY? — sweet: letters dripping honey, a bee -->
+  <section class="slide slide--fit reel item" data-id="honey" data-react="🍯 🐝 💛 🌼" aria-roledescription="reel" aria-label="Reel 4 of 12: Will you be my Honey?">
+    <div class="reel__bg" style="background-image:url(img/blur/honey.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 04</b> · spreads &amp; honey</span><span>04 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/honey.jpg" width="1080" height="1440" decoding="async" loading="lazy" alt="A jar of Patanjali honey. Together the stickers and the label say: Will you be my Honey?">
+      <div class="over" aria-hidden="true">
+        <span class="st st--fx f-drip in-drip" style="--x:36;--y:25;--r:-5;--fs:12;--i:0;--fill:var(--honey);--edge:#4A2300;--ew:.1em;--ex:#2E1500"><b>Will you</b></span>
+        <span class="st st--fx f-drip in-drip" style="--x:31;--y:46;--r:-7;--fs:12;--i:1;--fill:var(--honey);--edge:#4A2300;--ew:.1em;--ex:#2E1500"><b>be my</b></span>
+        <span class="key" style="--x:19;--y:61;--w:27;--h:7;--i:2"></span>
+        <span class="st st--fx f-drip in-drip" style="--x:53.5;--y:61;--r:12;--fs:16;--i:3;--fill:var(--honey);--edge:#4A2300;--ew:.1em;--ex:#2E1500"><b>?</b></span>
+        <i class="dd" data-d="loop" style="--x:72;--y:55;--w:34;--i:4;--z:16"></i>
+        <span class="em" style="--x:83;--y:45;--fs:10;--r:-14;--i:4;--z:30">🐝</span>
+        <i class="dd" data-d="honeycomb" style="--x:84;--y:80;--w:15;--r:8;--i:5;--c:#FFC93C;--z:18"></i>
+        <span class="em" style="--x:85;--y:27;--fs:9;--r:10;--i:5.6;--z:26">🥹</span>
+        <span class="em" style="--x:13;--y:90;--fs:8.5;--r:-8;--i:6.2;--z:14">🌼</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ buzz buzz (sweet remix) · boo boo 🐼 · aisle 04 · ♪ buzz buzz (sweet remix) · boo boo 🐼 · aisle 04 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 4 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 05 · Your one MOOV and I'm yours — smooth: a move that slides in, a swoon -->
+  <section class="slide slide--fit reel item" data-id="moov" data-react="💃 🫠 💜 ✨" aria-roledescription="reel" aria-label="Reel 5 of 12: Your one moov and I’m yours.">
+    <div class="reel__bg" style="background-image:url(img/blur/moov.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 05</b> · pain relief</span><span>05 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/moov.jpg" width="1080" height="1440" decoding="async" loading="lazy" alt="A can of Moov spray. Together the stickers and the logo say: Your one moov and I’m yours.">
+      <div class="over" aria-hidden="true">
+        <i class="dd" data-d="motion" style="--x:7;--y:46.5;--w:11;--i:.4;--z:4"></i>
+        <span class="st st--fx f-pop in-slide" style="--x:38;--y:46;--r:-4;--fs:11;--i:0;--fill:linear-gradient(180deg,#EDE4FF 0%,#A78BFA 45%,#6D28D9 100%);--ex:#3B0764"><b>Your one</b></span>
+        <span class="key" style="--x:25;--y:56;--w:31;--h:8;--i:1.4"></span>
+        <span class="st st--script in-write" style="--x:37;--y:75;--r:-4;--fs:14;--i:2.2;--o:#4C1D95"><b>and I’m</b></span>
+        <span class="st st--fx f-pop" style="--x:62;--y:85.5;--r:-5;--fs:14;--i:3.4;--fill:var(--blush-fill);--ex:#8A0F45"><b>yours</b></span>
+        <i class="dd dd--spin" data-d="dizzy" style="--x:85;--y:77;--w:12;--i:4;--c:#FFE14D;--z:18"></i>
+        <span class="em" style="--x:84;--y:39;--fs:12;--r:8;--i:4.6;--z:30">💃</span>
+        <span class="em" style="--x:15;--y:89;--fs:9;--r:-10;--i:5.2;--z:16">🫠</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ smooth moves only · boo boo 🐼 · aisle 05 · ♪ smooth moves only · boo boo 🐼 · aisle 05 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 5"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 5 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 06 · Can we get more "CLOSEUP" to each other? — shy: a camera close-up,
+       and the last words squeeze in closer -->
+  <section class="slide slide--fit reel item" data-id="closeup" data-react="🫣 😚 🤏 💗" aria-roledescription="reel" aria-label="Reel 6 of 12: Can we get more closeup to each other?">
+    <div class="reel__bg" style="background-image:url(img/blur/closeup.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 06</b> · oral care</span><span>06 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/closeup.jpg" width="1080" height="1440" decoding="async" loading="lazy" alt="A box of Closeup toothpaste with a smiling couple on it. Together the stickers and the logo say: Can we get more closeup to each other?">
+      <div class="over" aria-hidden="true">
+        <span class="st st--serif" style="--x:33;--y:25;--r:-4;--fs:10;--i:0;--sw:.12em"><b>Can we get</b></span>
+        <span class="st st--pop" style="--x:72;--y:33.5;--r:6;--fs:11.5;--i:1;--c:#E3263B"><b>more</b></span>
+        <!-- quote glyphs ride high in their em box, so they anchor below the word's top -->
+        <span class="st st--serif" style="--x:5.5;--y:55;--r:-8;--fs:19;--i:2;--sw:.06em"><b>“</b></span>
+        <span class="key" style="--x:6;--y:47;--w:39;--h:10;--i:2.6"></span>
+        <span class="st st--serif" style="--x:47.5;--y:55;--r:8;--fs:19;--i:3.2;--sw:.06em"><b>”</b></span>
+        <span class="st st--pop in-squeeze" style="--x:30;--y:71;--r:-3;--fs:10;--i:4;--c:#fff;--o:#E3263B"><b>to each</b></span>
+        <span class="st st--pop in-squeeze" style="--x:39;--y:79.5;--r:3;--fs:10;--i:4.6;--c:#fff;--o:#E3263B"><b>other?</b></span>
+        <!-- the two of us, pasted over the couple printed on the box -->
+        <span class="paste" style="--x:52;--y:46.2;--w:34.4;--h:18;--i:5.2;background-image:url(img/us-closeup.jpg)"></span>
+        <i class="dd" data-d="viewfinder" style="--x:69;--y:55.2;--w:38;--i:5.7;--c:#fff;--lw:4;--z:6"></i>
+        <span class="st st--rec" style="--x:57.5;--y:47.6;--fs:3.6;--i:6"><b>REC</b></span>
+        <i class="dd" data-d="arrow" style="--x:73;--y:71;--w:12;--r:215;--i:6.4;--c:#fff;--z:10"></i>
+        <span class="st st--hand" style="--x:78;--y:81;--r:-6;--fs:6.5;--i:6.8"><b>literally us</b></span>
+        <span class="em" style="--x:89;--y:20;--fs:8.5;--r:12;--i:5;--z:26">🫣</span>
+        <span class="em" style="--x:12;--y:89;--fs:9;--r:-10;--i:7.2;--z:16">🤏</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ come closer (slowed) · boo boo 🐼 · aisle 06 · ♪ come closer (slowed) · boo boo 🐼 · aisle 06 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 6"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 6 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 07 · What's your DARK FANTASY with me? — spicy: neon in a dim red room,
+       horns on the "Dark", a devil's tail, flames -->
+  <section class="slide slide--fit reel item" data-id="dark-fantasy" data-mood="spicy" data-react="🌶️ 🔥 😈 🥵" aria-roledescription="reel" aria-label="Reel 7 of 12: What’s your Dark Fantasy with me?">
+    <div class="reel__bg" style="background-image:url(img/blur/dark-fantasy.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 07</b> · cookies</span><span>07 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/dark-fantasy.jpg" width="1080" height="1440" decoding="async" loading="lazy" alt="A box of Dark Fantasy Choco Fills. Together the stickers and the box say: What’s your Dark Fantasy with me?">
+      <div class="over" aria-hidden="true">
+        <span class="st st--neon in-neon" style="--x:42;--y:32;--r:-5;--fs:13;--i:0;--g:#FF1E4D"><b>What’s your</b></span>
+        <span class="key" style="--x:12;--y:44;--w:36;--h:15;--i:1.4"></span>
+        <i class="dd" data-d="horns" style="--x:29;--y:42.6;--w:22;--r:-3;--i:2;--z:8"></i>
+        <span class="st st--neon in-neon" style="--x:70;--y:47;--r:4;--fs:12;--i:2.8;--g:#FF4FA3"><b>with me?</b></span>
+        <i class="dd" data-d="ring" style="--x:84;--y:21;--w:20;--i:4;--z:30"></i>
+        <span class="em" style="--x:84;--y:21;--fs:10.5;--i:4;--z:30">🙈</span>
+        <span class="em" style="--x:90;--y:59;--fs:9;--r:10;--i:4.6;--z:22">😈</span>
+        <i class="dd" data-d="tail" style="--x:33;--y:89;--w:9;--r:-14;--i:5;--c:#E11D48;--lw:5;--z:14"></i>
+        <span class="em" style="--x:20;--y:71;--fs:9;--r:-18;--i:5.4;--z:18">🌶️</span>
+        <i class="dd" data-d="flames" style="--x:86;--y:88;--w:12;--i:5.8;--z:12"></i>
+        <span class="em" style="--x:11;--y:30;--fs:8;--r:-12;--i:6.4;--z:24">💋</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ the spicy playlist · boo boo 🐼 · aisle 07 · ♪ the spicy playlist · boo boo 🐼 · aisle 07 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 7"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 7 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 08 · Can I give you love BITES? — cheeky: "love" in lipstick, kiss prints,
+       a bite out of the cookie -->
+  <section class="slide slide--fit reel item item--wide" data-id="bisky-bites" data-react="😘 💋 😋 🍪" aria-roledescription="reel" aria-label="Reel 8 of 12: Can I give you love bites?">
+    <div class="reel__bg" style="background-image:url(img/blur/bisky-bites.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 08</b> · centre-filled cookies</span><span>08 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/bisky-bites.jpg" width="1440" height="1080" decoding="async" loading="lazy" alt="A box of Bisky Bites cookies, with a sticker turning bisky into love. Together they say: Can I give you love bites?">
+      <div class="over" aria-hidden="true">
+        <span class="st st--pop" style="--x:34;--y:14;--r:-3;--fs:7.5;--i:0;--c:#FFE14D;--o:#1B2559"><b>Can I give you</b></span>
+        <span class="st st--tag f-neon" style="--x:28.5;--y:44.5;--r:-6;--fs:9.5;--w:21;--h:9.5;--i:1;--c:#D7193B"><b>love</b></span>
+        <span class="key" style="--x:18;--y:50;--w:21;--h:12;--i:2"></span>
+        <span class="st st--pop" style="--x:44.5;--y:52;--r:12;--fs:13;--i:3;--c:#FFE14D;--o:#1B2559"><b>?</b></span>
+        <i class="dd dd--stamp" data-d="lips" style="--x:66;--y:79;--w:8.5;--r:-16;--i:3.8;--z:10"></i>
+        <i class="dd dd--stamp" data-d="lips" style="--x:90;--y:23;--w:7.5;--r:18;--i:4.4;--z:20"></i>
+        <i class="dd" data-d="bite" style="--x:78;--y:57;--w:12;--r:62;--i:5;--c:#fff;--lw:5;--z:8"></i>
+        <span class="em" style="--x:72;--y:31;--fs:8;--r:10;--i:5.4;--z:28">😘</span>
+        <span class="em" style="--x:91;--y:62;--fs:7;--r:-10;--i:6;--z:18">🧛</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ mwah mwah mwah · boo boo 🐼 · aisle 08 · ♪ mwah mwah mwah · boo boo 🐼 · aisle 08 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 8"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 8 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 09 · Aap CHEESE badi ho mast — an item song: retro filmy type, notes bobbing -->
+  <section class="slide slide--fit reel item" data-id="cheese" data-react="🎶 💃 🕺 🧀" aria-roledescription="reel" aria-label="Reel 9 of 12: Aap cheese badi ho mast.">
+    <div class="reel__bg" style="background-image:url(img/blur/cheese.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 09</b> · dairy</span><span>09 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/cheese.jpg" width="1080" height="1440" decoding="async" loading="lazy" alt="A pack of Amul cheese slices. Together the stickers and the pack say: Aap cheese badi ho mast.">
+      <div class="over" aria-hidden="true">
+        <span class="st st--fx f-filmy" style="--x:31;--y:29;--r:-8;--fs:15;--i:0;--fill:var(--retro);--ex:#1D4ED8"><b>Aap</b></span>
+        <span class="key" style="--x:33;--y:50;--w:27;--h:25;--i:1"></span>
+        <span class="st st--fx f-filmy" style="--x:80.5;--y:51;--r:6;--fs:8.3;--i:2;--fill:var(--retro);--ex:#1D4ED8"><b>badi ho</b></span>
+        <span class="st st--fx f-filmy in-stretch" style="--x:81.5;--y:63;--r:-6;--fs:11.5;--i:3;--fill:var(--retro);--ex:#B91C1C"><b>mast</b></span>
+        <i class="dd dd--tw" data-d="twinkle" style="--x:96;--y:58;--w:5;--i:3.6;--c:#FFE14D;--z:10"></i>
+        <i class="dd" data-d="notes" style="--x:79;--y:37;--w:15;--i:4;--c:#1D4ED8;--z:30"></i>
+        <i class="dd" data-d="notes" style="--x:11;--y:62;--w:10;--r:-12;--i:4.6;--c:#fff;--z:18"></i>
+        <span class="em" style="--x:86;--y:79;--fs:11;--r:-6;--i:5.2;--z:20">💃</span>
+        <span class="em" style="--x:13;--y:13;--fs:8;--r:-12;--i:5.8;--z:26">🎤</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ tu cheez badi hai mast mast (cheese version) · boo boo 🐼 · aisle 09 · ♪ tu cheez badi hai mast mast (cheese version) · boo boo 🐼 · aisle 09 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 9"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 9 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 10 · I'll always PAMPERS you — spoiling: a tender script, a crown, a lullaby -->
+  <section class="slide slide--fit reel item" data-id="pampers" data-react="👑 🧸 💆‍♀️ 💗" aria-roledescription="reel" aria-label="Reel 10 of 12: I’ll always Pampers you.">
+    <div class="reel__bg" style="background-image:url(img/blur/pampers.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 10</b> · baby care</span><span>10 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/pampers.jpg" width="1080" height="1440" decoding="async" loading="lazy" alt="A pack of Pampers on the shelf. Together the stickers and the logo say: I’ll always Pampers you.">
+      <div class="over" aria-hidden="true">
+        <span class="st st--script in-write" style="--x:44;--y:34;--r:-4;--fs:13.5;--i:0;--c:#FFE14D;--o:#06323A;--sw:.018em"><b>I’ll always</b></span>
+        <span class="key" style="--x:34;--y:39;--w:29;--h:11;--i:1.6"></span>
+        <span class="st st--fx f-soft" style="--x:71.5;--y:45;--r:8;--fs:9;--i:2.4;--fill:var(--blush-fill);--ex:#9D174D"><b>you</b></span>
+        <i class="dd" data-d="crown" style="--x:72;--y:38.6;--w:8.5;--r:12;--i:3;--z:20"></i>
+        <i class="dd" data-d="hearts" style="--x:26;--y:44;--w:13;--r:-8;--i:3.6;--c:#fff;--z:16"></i>
+        <i class="dd" data-d="moon" style="--x:12;--y:11;--w:13;--i:4.2;--z:26"></i>
+        <span class="st st--hand" style="--x:84;--y:13;--r:-8;--fs:7.5;--i:4.6"><b>z z Z</b></span>
+        <span class="em" style="--x:14;--y:79;--fs:10;--r:-10;--i:5.2;--z:22">🧸</span>
+        <span class="em" style="--x:86;--y:78;--fs:9;--r:8;--i:5.8;--z:18">💆‍♀️</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ lullaby for my favourite person · boo boo 🐼 · aisle 10 · ♪ lullaby for my favourite person · boo boo 🐼 · aisle 10 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 10"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 10 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 11 · You're my COMFORT zone — cozy: soft haze, a zone drawn round it, clouds -->
+  <section class="slide slide--fit reel item" data-id="comfort" data-mood="cozy" data-react="☁️ 🤗 💙 ☕" aria-roledescription="reel" aria-label="Reel 11 of 12: You’re my Comfort zone.">
+    <div class="reel__bg" style="background-image:url(img/blur/comfort.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 11</b> · laundry</span><span>11 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/comfort.jpg" width="1080" height="1440" decoding="async" loading="lazy" alt="A pouch of Comfort fabric conditioner. Together the stickers and the logo say: You’re my Comfort zone.">
+      <div class="over" aria-hidden="true">
+        <span class="st st--script in-write" style="--x:30;--y:36;--r:-6;--fs:14;--i:0;--o:#0B2A6F"><b>You’re my</b></span>
+        <span class="key" style="--x:15;--y:45;--w:42;--h:11;--i:1.6"></span>
+        <span class="st st--fx f-soft" style="--x:76;--y:51.5;--r:6;--fs:12;--i:2.4;--fill:linear-gradient(180deg,#FFFFFF 0%,#D6ECFF 55%,#8EC5FF 100%);--edge:#1C3A8A;--ew:.12em;--ex:#0B1E55"><b>zone</b></span>
+        <i class="dd dd--ants" data-d="zone" style="--x:52;--y:51;--w:92;--r:2;--i:3;--c:#FFE14D;--lw:1.5;--z:4"></i>
+        <span class="em" style="--x:92;--y:58;--fs:7;--r:10;--i:3.6;--z:16">📍</span>
+        <span class="st st--hand" style="--x:79;--y:67;--r:-5;--fs:6.5;--i:4"><b>staying here</b></span>
+        <i class="dd dd--drift" data-d="cloud" style="--x:84;--y:29;--w:16;--i:4.6;--c:#fff;--z:30"></i>
+        <i class="dd dd--drift" data-d="cloud" style="--x:12;--y:23;--w:11;--i:5;--c:#fff;--z:22"></i>
+        <span class="em" style="--x:85;--y:81;--fs:9;--r:8;--i:5.4;--z:20">☕</span>
+        <span class="em" style="--x:15;--y:87;--fs:9;--r:-8;--i:5.8;--z:16">🤗</span>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ cozy rain sounds · boo boo 🐼 · aisle 11 · ♪ cozy rain sounds · boo boo 🐼 · aisle 11 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up ↑</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 11"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 11 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+  <!-- 12 · Everyday with you is a GOOD DAY! — sunny: a warm flare, a sun that turns -->
+  <section class="slide slide--fit reel item" data-id="good-day" data-mood="sunny" data-react="☀️ 🌻 🌈 😊" aria-roledescription="reel" aria-label="Reel 12 of 12: Everyday with you is a Good Day!">
+    <div class="reel__bg" style="background-image:url(img/blur/good-day.jpg)" aria-hidden="true"></div>
+    <div class="stage">
+      <div class="reel__top" aria-hidden="true"><span><b>Aisle 12</b> · biscuits, again</span><span>12 / 12</span></div>
+      <div class="cam">
+        <div class="cam__win">
+          <div class="frame">
+      <img src="img/good-day.jpg" width="1080" height="1440" decoding="async" loading="lazy" alt="A family pack of Good Day cashew cookies. Together the stickers and the logo say: Everyday with you is a Good Day!">
+      <div class="over" aria-hidden="true">
+        <span class="st st--fx f-pop" style="--x:50;--y:14;--r:-5;--fs:13;--i:0;--fill:var(--sunny);--ex:#C2410C"><b>Everyday</b></span>
+        <span class="st st--serif" style="--x:45;--y:29;--r:-2;--fs:9.5;--i:1;--sw:.12em"><b>with you is a</b></span>
+        <span class="key" style="--x:10;--y:56;--w:28;--h:18;--i:2"></span>
+        <span class="st st--fx f-pop" style="--x:44;--y:62;--r:10;--fs:16;--i:3;--fill:linear-gradient(180deg,#FF9A9A,#E3263B);--ex:#7F1D1D"><b>!</b></span>
+        <i class="dd dd--spin" data-d="sunflower" style="--x:86;--y:35;--w:21;--i:4;--z:26"></i>
+        <i class="dd dd--spin" data-d="rays" style="--x:13;--y:36;--w:21;--i:4.6;--c:#FFD21F;--lw:6;--z:30"></i>
+        <span class="em" style="--x:13;--y:36;--fs:9;--i:4.6;--z:30">☀️</span>
+        <span class="em" style="--x:78;--y:90;--fs:9;--r:6;--i:5.4;--z:16">🌈</span>
+        <i class="dd" data-d="smiley" style="--x:13;--y:91;--w:10;--r:-8;--i:6;--c:#FFE14D;--z:14"></i>
+      </div>
+            <span class="flash" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
+      <div class="reel__meta">
+        <p class="reel__user"><span class="avatar" aria-hidden="true">🐼</span>booboo.mart</p>
+        <p class="reel__audio" aria-hidden="true"><span>♪ good morning, sunshine · boo boo 🐼 · aisle 12 · ♪ good morning, sunshine · boo boo 🐼 · aisle 12 · </span></p>
+      </div>
+      <p class="nudge" aria-hidden="true">swipe up for your coupons 🎟️</p>
+      <div class="react" aria-hidden="true"></div>
+      <div class="rail">
+        <button class="rail__btn like" type="button" aria-pressed="false" aria-label="Like reel 12"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z"/></svg></button>
+        <button class="rail__btn replay" type="button" aria-label="Play reel 12 again"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 12a8 8 0 1 1-2.34-5.66" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><path d="M20 3.5V9h-5.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button class="rail__btn basket" type="button" aria-label="Go to your coupons"><span aria-hidden="true">🛒</span><span class="basket__n">0</span></button>
+        <span class="disc" aria-hidden="true">🐻</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ THE COUPONS ============ -->
+  <section class="slide slide--free paper" id="checkout" aria-label="Your coupons">
+    <div class="shell">
+  <div class="band coupons" role="region" aria-labelledby="couponsTitle">
+    <p class="eyebrow rise">Thank you for shopping at Boo Boo Mart</p>
+    <h2 class="section-title rise" id="couponsTitle">Here are your coupons 🎟️</h2>
+    <p class="coupons__lede rise">Tap one to redeem it, then <b>screenshot it and send it to me</b>.</p>
+    <p class="coupons__likes rise">you liked <b id="likedN">0 / 12</b> reels</p>
+    <ol class="coupons__list">
+      <li class="coupon rise" data-coupon="cafe" style="--paper-c:var(--blush);--tilt:-1deg">
+        <div class="coupon__card">
+          <div class="coupon__stub" aria-hidden="true"><span class="coupon__emoji">☕</span><span class="coupon__no">No. 01</span></div>
+          <div class="coupon__body">
+            <p class="coupon__title">One café date</p>
+            <p class="coupon__fine">your pick of café · I pay · valid any day ending in “y”</p>
+            <div class="coupon__row"><p class="coupon__proof" aria-live="polite"></p><button class="coupon__btn" type="button">redeem</button></div>
+            <p class="coupon__stamp" aria-hidden="true">REDEEMED</p>
+          </div>
+        </div>
+      </li>
+      <li class="coupon rise" data-coupon="horror" style="--paper-c:#E6DCF7;--tilt:.8deg">
+        <div class="coupon__card">
+          <div class="coupon__stub" aria-hidden="true"><span class="coupon__emoji">👻</span><span class="coupon__no">No. 02</span></div>
+          <div class="coupon__body">
+            <p class="coupon__title">Horror movie night</p>
+            <p class="coupon__fine">you pick the movie · I hold your hand from minute nine</p>
+            <div class="coupon__row"><p class="coupon__proof" aria-live="polite"></p><button class="coupon__btn" type="button">redeem</button></div>
+            <p class="coupon__stamp" aria-hidden="true">REDEEMED</p>
+          </div>
+        </div>
+      </li>
+      <li class="coupon rise" data-coupon="hug" style="--paper-c:#D8EFDC;--tilt:-.6deg">
+        <div class="coupon__card">
+          <div class="coupon__stub" aria-hidden="true"><span class="coupon__emoji">🤗</span><span class="coupon__no">No. 03</span></div>
+          <div class="coupon__body">
+            <p class="coupon__title">The extra-long goodbye hug</p>
+            <p class="coupon__fine">no time limit · extensions free</p>
+            <div class="coupon__row"><p class="coupon__proof" aria-live="polite"></p><button class="coupon__btn" type="button">redeem</button></div>
+            <p class="coupon__stamp" aria-hidden="true">REDEEMED</p>
+          </div>
+        </div>
+      </li>
+      <li class="coupon rise" data-coupon="please" style="--paper-c:var(--highlight);--tilt:1deg">
+        <div class="coupon__card">
+          <div class="coupon__stub" aria-hidden="true"><span class="coupon__emoji">🫠</span><span class="coupon__no">No. 04</span></div>
+          <div class="coupon__body">
+            <p class="coupon__title">One “pleasee plss”</p>
+            <p class="coupon__fine">whatever you ask, I say yes · no follow-up questions</p>
+            <div class="coupon__row"><p class="coupon__proof" aria-live="polite"></p><button class="coupon__btn" type="button">redeem</button></div>
+            <p class="coupon__stamp" aria-hidden="true">REDEEMED</p>
+          </div>
+        </div>
+      </li>
+      <li class="coupon rise" data-coupon="nakhre" style="--paper-c:#FFE1CC;--tilt:-.9deg">
+        <div class="coupon__card">
+          <div class="coupon__stub" aria-hidden="true"><span class="coupon__emoji">💅</span><span class="coupon__no">No. 05</span></div>
+          <div class="coupon__body">
+            <p class="coupon__title">Unlimited nakhre pass</p>
+            <p class="coupon__fine">valid forever · I’ve made peace with it</p>
+            <div class="coupon__row"><p class="coupon__proof" aria-live="polite"></p><button class="coupon__btn" type="button">redeem</button></div>
+            <p class="coupon__stamp" aria-hidden="true">REDEEMED</p>
+          </div>
+        </div>
+      </li>
+      <li class="coupon rise" data-coupon="lego" style="--paper-c:#DDEEFF;--tilt:.7deg">
+        <div class="coupon__card">
+          <div class="coupon__stub" aria-hidden="true"><span class="coupon__emoji">🚗</span><span class="coupon__no">No. 06</span></div>
+          <div class="coupon__body">
+            <p class="coupon__title">Lego car custody</p>
+            <p class="coupon__fine">our joint asset is all yours for a week</p>
+            <div class="coupon__row"><p class="coupon__proof" aria-live="polite"></p><button class="coupon__btn" type="button">redeem</button></div>
+            <p class="coupon__stamp" aria-hidden="true">REDEEMED</p>
+          </div>
+        </div>
+      </li>
+      <li class="coupon coupon--mystery is-locked rise" data-coupon="mystery" style="--tilt:-.8deg">
+        <div class="coupon__card">
+          <div class="coupon__stub" aria-hidden="true"><span class="coupon__emoji">🌻</span><span class="coupon__no">No. 07</span></div>
+          <div class="coupon__body">
+            <p class="coupon__title">Mystery coupon</p>
+            <p class="coupon__fine" id="mysteryFine">locked · like all 12 reels to open it</p>
+            <div class="coupon__meter" aria-hidden="true"><b></b></div>
+            <div class="coupon__row"><p class="coupon__proof" aria-live="polite"></p><button class="coupon__btn" type="button" disabled>locked</button></div>
+            <p class="coupon__stamp" aria-hidden="true">REDEEMED</p>
+          </div>
+        </div>
+      </li>
+    </ol>
+    <p class="coupons__terms rise">no expiry · non-transferable · valid only with Boo Boo 🐼</p>
+  </div>
+
+  <!-- ============ SIGNOFF ============ -->
+  <footer class="signoff">
+    <p class="signoff__lead rise">Out of everything on every shelf,</p>
+    <p class="signoff__from rise">I’d still pick you.</p>
+    <p class="signoff__math rise"><button class="math" id="math" type="button" aria-label="Boo Boo plus Sloth Bear equals love — press for hearts">🐼 + 🐻 = 💗</button></p>
+  </footer>
+    </div>
+  </section>
+</main>
+
+<!-- story bars: one per reel, the current one fills as its stickers play -->
+<div class="bars is-hidden" id="bars" aria-hidden="true"><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i><i><b></b></i></div>
+
+<div class="nav" id="nav">
+  <button type="button" id="navUp" aria-label="Previous">↑</button>
+  <button type="button" id="navDown" aria-label="Next">↓</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var items = Array.prototype.slice.call(document.querySelectorAll(".item"));
+  var TOTAL = items.length;
+
+  /* ---------- ambient petals + hearts ---------- */
+  var CHARMS = ["🌸","💗","🌷","💕","🌼","🤍","✨","💐"];
+  var sky = document.getElementById("sky");
+  if (!reduce && sky) {
+    for (var i = 0; i < 14; i++) {
+      var s = document.createElement("span");
+      s.className = "drift";
+      s.textContent = CHARMS[i % CHARMS.length];
+      s.style.setProperty("--x", (Math.random() * 96) + "vw");
+      s.style.setProperty("--size", (14 + Math.random() * 14) + "px");
+      s.style.setProperty("--dur", (16 + Math.random() * 14) + "s");
+      s.style.setProperty("--delay", (-Math.random() * 24) + "s");
+      s.style.setProperty("--sway", (Math.random() * 140 - 70) + "px");
+      s.style.setProperty("--spin", (Math.random() * 720 - 360) + "deg");
+      sky.appendChild(s);
+    }
+  }
+
+  /* ---------- hearts burst ---------- */
+  function burst(x, y, count) {
+    if (reduce) return;
+    for (var i = 0; i < count; i++) {
+      var h = document.createElement("span");
+      h.className = "burst";
+      h.setAttribute("aria-hidden", "true");
+      h.textContent = CHARMS[Math.floor(Math.random() * 4)];
+      h.style.left = x + "px";
+      h.style.top = y + "px";
+      h.style.setProperty("--bx", (Math.random() * 300 - 150) + "px");
+      h.style.setProperty("--by", (-80 - Math.random() * 220) + "px");
+      h.style.setProperty("--br", (Math.random() * 540 - 270) + "deg");
+      h.style.animationDelay = (Math.random() * 0.2) + "s";
+      document.body.appendChild(h);
+      setTimeout(function(el){ return function(){ el.remove(); }; }(h), 1800);
+    }
+  }
+  function burstFrom(el, count) {
+    var r = el.getBoundingClientRect();
+    burst(r.left + r.width / 2, r.top + r.height / 2, count);
+  }
+
+  /* ---------- doodles ---------- */
+  // The cat is the main page's, so the two pages share a hand. The cool one
+  // borrows the reel's sunglasses cat.
+  var CAT_HEAD =
+    '<path d="M55 30c-16 0-28 11-28 26 0 13 9 22 28 22s28-9 28-22c0-15-12-26-28-26z" fill="#fff" stroke="var(--ink)" stroke-width="3.5"/>' +
+    '<path d="M34 34 30 14l17 11M76 34l4-20-17 11" fill="#fff" stroke="var(--ink)" stroke-width="3.5" stroke-linejoin="round"/>' +
+    '<path d="M52 55h6l-3 4z" fill="var(--rose)"/>' +
+    '<path d="M55 59c-3 0-5-1-6-3M55 59c3 0 5-1 6-3" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round" fill="none"/>' +
+    '<path d="M22 48h14M22 55h14M74 48h14M74 55h14" stroke="var(--ink)" stroke-width="2.5" stroke-linecap="round"/>' +
+    '<ellipse cx="38" cy="52" rx="5" ry="3" fill="var(--rose)" opacity=".45"/>' +
+    '<ellipse cx="72" cy="52" rx="5" ry="3" fill="var(--rose)" opacity=".45"/>';
+  var CAT_TAIL = '<path d="M84 74c12 2 16-8 12-16" stroke="var(--ink)" stroke-width="4" stroke-linecap="round" fill="none"/>';
+
+  function sunflowerSVG() {
+    var out = "", i, a;
+    for (i = 0; i < 12; i++) {
+      a = i * 30 + 15;
+      out += '<ellipse cx="60" cy="25" rx="8" ry="17" fill="#F59E0B" transform="rotate(' + a + ' 60 60)"/>';
+    }
+    for (i = 0; i < 12; i++) {
+      a = i * 30;
+      out += '<ellipse cx="60" cy="22" rx="10" ry="21" fill="#FCD34D" stroke="#D97706" stroke-width="1.6" transform="rotate(' + a + ' 60 60)"/>';
+    }
+    out += '<circle cx="60" cy="60" r="22" fill="#7C2D12" stroke="#92400E" stroke-width="2.5"/>';
+    out += '<circle cx="60" cy="60" r="2.6" fill="#C2701C"/>';
+    [[8, 7], [15, 13]].forEach(function(ring){
+      for (var k = 0; k < ring[1]; k++) {
+        var t = (k / ring[1]) * Math.PI * 2;
+        out += '<circle cx="' + (60 + ring[0] * Math.cos(t)).toFixed(2) +
+               '" cy="' + (60 + ring[0] * Math.sin(t)).toFixed(2) + '" r="2.6" fill="#C2701C"/>';
+      }
+    });
+    return '<svg viewBox="0 0 120 120" focusable="false">' + out + '</svg>';
+  }
+
+  var L = ' pathLength="1" ';
+  // unit shapes, centred on 0,0, placed with a transform
+  var HEART = "M0 .9C-.6 .45-1 .1-1-.32a.5.5 0 0 1 1-.2.5.5 0 0 1 1 .2c0 .42-.4.77-1 1.22z";
+  var STAR = "M0-50C4-14 14-4 50 0 14 4 4 14 0 50-4 14-14 4-50 0-14-4-4-14 0-50Z";
+
+  function ring(n, rOut, rIn) { // a star or scalloped outline as one path
+    var d = "";
+    for (var k = 0; k < n * 2; k++) {
+      var a = k / (n * 2) * Math.PI * 2 - Math.PI / 2, r = k % 2 ? rIn : rOut;
+      d += (k ? "L" : "M") + (50 + r * Math.cos(a)).toFixed(1) + " " + (50 + r * Math.sin(a)).toFixed(1);
+    }
+    return d + "Z";
+  }
+  function hex(cx, cy, r) {
+    var d = "";
+    for (var k = 0; k < 6; k++) {
+      var a = Math.PI / 3 * k;
+      d += (k ? "L" : "M") + (cx + r * Math.cos(a)).toFixed(1) + " " + (cy + r * Math.sin(a)).toFixed(1);
+    }
+    return '<path class="ln"' + L + 'd="' + d + 'Z"/>';
+  }
+  function raysSVG() {
+    var s = '<svg viewBox="0 0 100 100">';
+    for (var k = 0; k < 12; k++) {
+      var a = k * Math.PI / 6, r2 = k % 2 ? 42 : 47;
+      s += '<path class="ln"' + L + 'd="M' + (50 + 31 * Math.cos(a)).toFixed(1) + ' ' + (50 + 31 * Math.sin(a)).toFixed(1) +
+           'L' + (50 + r2 * Math.cos(a)).toFixed(1) + ' ' + (50 + r2 * Math.sin(a)).toFixed(1) + '"/>';
+    }
+    return s + '</svg>';
+  }
+  function placed(cls, x, y, s, d, attrs) {
+    return '<path class="' + cls + '"' + (attrs || "") + ' transform="translate(' + x + ' ' + y + ') scale(' + s + ')" d="' + d + '"/>';
+  }
+
+  var DOODLE = {
+    // --- bubbly ---
+    burst:    '<svg viewBox="0 0 100 100"><path class="ln"' + L + 'd="' + ring(12, 48, 33) + '"/></svg>',
+    fizz:     '<svg viewBox="0 0 60 100">' + [[30,86,7,0],[16,64,5,-.7],[42,52,4,-1.4],[26,34,6,-2],[46,22,3.5,-.4],[14,14,3,-1.7]].map(function(c){
+                return '<circle class="o bub" cx="' + c[0] + '" cy="' + c[1] + '" r="' + c[2] + '" style="animation-delay:' + c[3] + 's"/>';
+              }).join("") + '</svg>',
+    // --- sincere: the badge a real account gets ---
+    verified: '<svg viewBox="0 0 100 100"><path d="' + ring(16, 47, 42) + '" fill="#3897F0" stroke="#3897F0" stroke-width="6" stroke-linejoin="round"/>' +
+              '<path d="M30 51l13 13 27-29" fill="none" stroke="#fff" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    // --- filmy ---
+    // Cupid's arrow through the pack's heart: it points left, and the middle of
+    // the shaft is left out, so it reads as going in one side and out the other.
+    cupid:    '<svg viewBox="0 0 120 40"><path class="ln"' + L + 'd="M86 20h22"/><path class="ln"' + L + 'd="M13 20h10"/>' +
+              '<path d="M100 20l9-9h6l-9 9 9 9h-6zM108 20l9-9h4l-9 9 9 9h-4z" fill="var(--c,#fff)"/>' +
+              '<path fill="#FF2E6E" stroke="#fff" stroke-width=".18" transform="translate(10 20) rotate(90) scale(7.5)" d="' + HEART + '"/></svg>',
+    floathearts: '<svg viewBox="0 0 60 100">' + [[30,82,9,0],[14,56,6,-1.1],[42,40,7,-2.2],[24,18,5,-.6]].map(function(h){
+                return '<g class="fh" style="animation-delay:' + h[3] + 's">' + placed("fill", h[0], h[1], h[2], HEART) + '</g>';
+              }).join("") + '</svg>',
+    // --- sweet ---
+    honeycomb: '<svg viewBox="0 0 100 90">' + hex(30, 28, 18) + hex(57, 43.6, 18) + hex(30, 59.2, 18) + '</svg>',
+    // --- smooth ---
+    dizzy:    '<svg viewBox="0 0 100 100"><path class="ln"' + L + 'd="M50 46a4 4 0 1 1-4 4 8 8 0 1 1 8 8 12 12 0 1 1-12-12 16 16 0 1 1 16 16"/>' +
+              [[50,8],[90,60],[12,70]].map(function(p){ return placed("fill", p[0], p[1], .13, STAR); }).join("") + '</svg>',
+    // --- shy: a camera's close-up ---
+    viewfinder: '<svg viewBox="0 0 100 80"><path class="ln"' + L + 'd="M3 21V3h18"/><path class="ln"' + L + 'd="M79 3h18v18"/>' +
+              '<path class="ln"' + L + 'd="M97 59v18H79"/><path class="ln"' + L + 'd="M21 77H3V59"/></svg>',
+    // --- spicy ---
+    horns:    '<svg viewBox="0 0 100 40"><path d="M10 38C5 25 7 11 17 2c-2 12 2 24 13 34z" fill="#E11D48" stroke="#4C0519" stroke-width="2.4" stroke-linejoin="round"/>' +
+              '<path d="M90 38c5-13 3-27-7-36 2 12-2 24-13 34z" fill="#E11D48" stroke="#4C0519" stroke-width="2.4" stroke-linejoin="round"/></svg>',
+    tail:     '<svg viewBox="0 0 60 100"><g class="wag"><path class="ln"' + L + 'd="M14 2C44 18 4 42 30 60s20 22 12 28"/>' +
+              '<path d="M35 83l15 2-8 13z" fill="#E11D48" stroke="#4C0519" stroke-width="2" stroke-linejoin="round"/></g></svg>',
+    flames:   '<svg viewBox="0 0 80 100"><g class="fl"><path d="M40 98C14 96 8 70 22 50c4 14 10 14 10 6-2-16 6-32 18-46 0 20 20 34 20 58 0 20-12 30-30 30z" fill="#FF4D1F" stroke="#7F1D1D" stroke-width="2"/>' +
+              '<path d="M40 96c-12-2-14-16-6-28 2 8 8 8 8 2 0-8 4-14 8-20 4 12 8 20 8 30 0 10-8 16-18 16z" fill="#FFD21F"/></g></svg>',
+    // --- cheeky: a lipstick print, a bite ---
+    lips:     '<svg viewBox="0 0 100 64"><path d="M6 30C18 14 30 6 40 12c6 3 14 3 20 0 10-6 22 2 34 18-16 0-32 4-44 4S22 30 6 30z" fill="#D7193B"/>' +
+              '<path d="M6 32c16 4 32 6 44 6s28-2 44-6C84 50 68 60 50 60S16 50 6 32z" fill="#C0122F"/>' +
+              '<path d="M28 44l4 7M42 47l1 7M58 47l-1 7M72 44l-4 7M34 20l3 5M50 17v5M66 20l-3 5" stroke="rgba(255,255,255,.38)" stroke-width="2" stroke-linecap="round"/></svg>',
+    bite:     '<svg viewBox="0 0 100 40"><path class="ln"' + L + 'd="M4 8a12 12 0 0 0 23 0 12 12 0 0 0 23 0 12 12 0 0 0 23 0 12 12 0 0 0 23 0"/></svg>',
+    // --- item song ---
+    notes:    '<svg viewBox="0 0 100 100"><g class="nt"><ellipse class="fill" cx="22" cy="78" rx="11" ry="8" transform="rotate(-20 22 78)"/><path class="ln2" d="M32 75V22c10 4 16 12 14 24"/></g>' +
+              '<g class="nt" style="animation-delay:-.55s"><ellipse class="fill" cx="60" cy="70" rx="10" ry="7.5" transform="rotate(-20 60 70)"/><ellipse class="fill" cx="88" cy="62" rx="10" ry="7.5" transform="rotate(-20 88 62)"/>' +
+              '<path class="ln2" d="M69 67V30l28-8v37"/><path class="fill" d="M69 30l28-8v9l-28 8z"/></g></svg>',
+    // --- spoiling ---
+    crown:    '<svg viewBox="0 0 100 70"><path d="M8 60 4 16l24 22L50 5l22 33 24-22-4 44z" fill="#FFD21F" stroke="#92400E" stroke-width="3" stroke-linejoin="round"/>' +
+              '<circle cx="50" cy="47" r="5.5" fill="#FF4FA3"/><circle cx="27" cy="50" r="4" fill="#38BDF8"/><circle cx="73" cy="50" r="4" fill="#38BDF8"/>' +
+              '<circle cx="4" cy="15" r="4" fill="#FFD21F" stroke="#92400E" stroke-width="2"/><circle cx="50" cy="5" r="4" fill="#FFD21F" stroke="#92400E" stroke-width="2"/><circle cx="96" cy="15" r="4" fill="#FFD21F" stroke="#92400E" stroke-width="2"/></svg>',
+    moon:     '<svg viewBox="0 0 100 100"><path d="M60 12A38 38 0 1 0 90 72 31 31 0 1 1 60 12z" fill="#FFF3C4" stroke="#B45309" stroke-width="2"/>' +
+              [[18,22,.16],[88,24,.11],[84,92,.09]].map(function(s, k){
+                return '<g class="tw2" style="animation-delay:' + (-k * .7) + 's">' + placed("", s[0], s[1], s[2], STAR, ' fill="#FFF3C4"') + '</g>';
+              }).join("") + '</svg>',
+    // --- cozy ---
+    zone:     '<svg viewBox="0 0 100 35"><ellipse class="dash"' + L + 'cx="50" cy="17.5" rx="48" ry="15.5"/></svg>',
+    cloud:    '<svg viewBox="0 0 100 60"><path class="o" d="M24 52C10 52 4 42 10 33c4-7 12-8 17-5 2-12 13-20 25-18 10 2 16 10 17 17 7-5 21-2 23 9 4 10-4 16-12 16z"/></svg>',
+    // --- sunny ---
+    rays:     raysSVG(),
+    smiley:   '<svg viewBox="0 0 100 100"><circle class="ln"' + L + 'cx="50" cy="50" r="42"/><path class="ln"' + L + 'd="M36 37v9M64 37v9"/><path class="ln"' + L + 'd="M29 60c10 15 32 15 42 0"/></svg>',
+
+    ring:     '<svg viewBox="0 0 100 100"><circle class="dot"' + L + 'cx="50" cy="50" r="45"/></svg>',
+    loop:     '<svg viewBox="0 0 100 60"><path class="dot"' + L + 'd="M88 4C72 2 66 20 76 28s22-6 8-14-34 4-40 20S24 56 4 52"/></svg>',
+    squiggle: '<svg viewBox="0 0 100 24"><path class="ln"' + L + 'd="M3 14C14 4 22 22 34 13S56 4 66 14s22 8 31-4"/></svg>',
+    arrow:    '<svg viewBox="0 0 100 100"><path class="ln"' + L + 'd="M12 14C44 10 74 30 80 80"/><path class="ln"' + L + 'd="M62 68l18 14 10-22"/></svg>',
+    spark:    '<svg viewBox="0 0 100 100"><path class="ln"' + L + 'd="M50 8v26"/><path class="ln"' + L + 'd="M18 24l15 15"/><path class="ln"' + L + 'd="M82 24 67 39"/></svg>',
+    hearts:   '<svg viewBox="0 0 100 100"><path class="ln"' + L + 'd="M34 58C22 49 12 42 12 32a11 11 0 0 1 22-4 11 11 0 0 1 22 4c0 10-10 17-22 26z"/><path class="ln"' + L + 'd="M72 90c-8-6-14-10-14-16a7 7 0 0 1 14-3 7 7 0 0 1 14 3c0 6-6 10-14 16z"/></svg>',
+    motion:   '<svg viewBox="0 0 100 60"><path class="ln"' + L + 'd="M30 10h62"/><path class="ln"' + L + 'd="M8 30h84"/><path class="ln"' + L + 'd="M38 50h54"/></svg>',
+    scribble: '<svg viewBox="0 0 100 80"><path class="ln"' + L + 'd="M58 8C26 4 4 22 6 42s30 34 58 30 34-24 30-40S70 2 40 10"/></svg>',
+    twinkle:  '<svg viewBox="0 0 100 100"><path class="fill" d="M50 0C54 36 64 46 100 50 64 54 54 64 50 100 46 64 36 54 0 50 36 46 46 36 50 0Z"/></svg>',
+    cat:      '<svg viewBox="0 0 110 100">' + CAT_TAIL + CAT_HEAD +
+              '<circle cx="45" cy="46" r="3.2" fill="var(--ink)"/><circle cx="65" cy="46" r="3.2" fill="var(--ink)"/>' +
+              '<path d="M55 76c-6-4-11-7-11-12a5.5 5.5 0 0 1 11-2 5.5 5.5 0 0 1 11 2c0 5-5 8-11 12z" fill="var(--rose)"/></svg>',
+    coolcat:  '<svg viewBox="0 0 110 100">' + CAT_TAIL + CAT_HEAD +
+              '<path d="M35 41h18v5c0 5-3.6 8.5-9 8.5S35 51 35 46zM57 41h18v5c0 5-3.6 8.5-9 8.5S57 51 57 46z" fill="#141414"/>' +
+              '<path d="M53 43.5h4M35 42.5l-7-2.5M75 42.5l7-2.5" stroke="#141414" stroke-width="2.8" stroke-linecap="round"/>' +
+              '<path d="M38.5 45l4.5-2.5M60.5 45l4.5-2.5" stroke="#fff" stroke-width="1.8" stroke-linecap="round" opacity=".85"/></svg>',
+    sunflower: sunflowerSVG()
+  };
+  function fillDoodle(el) {
+    var svg = DOODLE[el.getAttribute("data-d")];
+    if (svg) el.innerHTML = svg;
+  }
+  document.querySelectorAll(".dd[data-d]").forEach(fillDoodle);
+
+  // poster type needs the word twice: edge and depth behind, gradient in front
+  document.querySelectorAll(".st--fx > b").forEach(function(b){
+    if (b.children.length) return;
+    var t = b.textContent;
+    var back = document.createElement("i"), front = document.createElement("u");
+    back.textContent = t;
+    front.textContent = t;
+    b.textContent = "";
+    b.appendChild(back);
+    b.appendChild(front);
+  });
+
+  // two twinkles on opposite corners of every brand, timed with its shine
+  document.querySelectorAll(".key").forEach(function(k){
+    var st = k.style;
+    var x = parseFloat(st.getPropertyValue("--x")), y = parseFloat(st.getPropertyValue("--y"));
+    var w = parseFloat(st.getPropertyValue("--w")), h = parseFloat(st.getPropertyValue("--h"));
+    var beat = parseFloat(st.getPropertyValue("--i")) || 0;
+    [[x - 1, y + 1, 7], [x + w + 1, y + h - 1, 5.5]].forEach(function(p, n){
+      var t = document.createElement("i");
+      t.className = "dd dd--tw";
+      t.setAttribute("data-d", "twinkle");
+      t.style.cssText = "--x:" + p[0] + ";--y:" + p[1] + ";--w:" + p[2] + ";--i:" + (beat + 0.25 + n * 0.2) + ";--z:8";
+      fillDoodle(t);
+      k.parentNode.appendChild(t);
+    });
+  });
+
+  /* ---------- reveals (cover and bill) ---------- */
+  function reveal(el) {
+    if (el.classList.contains("is-in")) return;
+    var sibs = Array.prototype.slice.call(el.parentNode.children).filter(function(n){
+      return n.classList && n.classList.contains("rise");
+    });
+    el.style.transitionDelay = Math.min(sibs.indexOf(el), 6) * 90 + "ms";
+    el.classList.add("is-in");
+  }
+  function revealIn(root) { root.querySelectorAll(".rise").forEach(reveal); }
+
+  /* ---------- the reels ---------- */
+  var scroller = document.getElementById("reels");
+  var slides = Array.prototype.slice.call(scroller.querySelectorAll(".slide"));
+  var cover = document.getElementById("cover");
+  var checkout = document.getElementById("checkout");
+  var bars = document.getElementById("bars");
+  var barEls = Array.prototype.slice.call(bars.children);
+  var nav = document.getElementById("nav");
+  var BEAT = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--beat")) || 280;
+  var LEAD = parseFloat(getComputedStyle(document.documentElement).getPropertyValue("--lead")) || 320;
+  var current = null;
+  var picked = {}, nPicked = 0;
+
+  // Where each reel's brand sits (the camera punches in on it), when its beat
+  // lands, and how long the whole sequence runs (its story bar fills for that).
+  items.forEach(function(item){
+    var ks = item.querySelector(".key").style;
+    var kx = parseFloat(ks.getPropertyValue("--x")) + parseFloat(ks.getPropertyValue("--w")) / 2;
+    var ky = parseFloat(ks.getPropertyValue("--y")) + parseFloat(ks.getPropertyValue("--h")) / 2;
+    item.style.setProperty("--kx", kx.toFixed(1) + "%");
+    item.style.setProperty("--ky", ky.toFixed(1) + "%");
+    item.style.setProperty("--ki", parseFloat(ks.getPropertyValue("--i")) || 1);
+    var last = 0;
+    item.querySelectorAll(".over [style]").forEach(function(el){
+      var i = parseFloat(el.style.getPropertyValue("--i"));
+      if (i > last) last = i;
+    });
+    item._dur = Math.round(last * BEAT + LEAD + 1400);
+  });
+
+  function syncBasket(bump) {
+    document.querySelectorAll(".basket__n").forEach(function(n){ n.textContent = nPicked; });
+    if (bump && current && !reduce) {
+      var b = current.querySelector(".basket");
+      b.classList.remove("is-bumping");
+      void b.offsetWidth;
+      b.classList.add("is-bumping");
+    }
+  }
+
+  // live reactions: a reel's own mood floating up the side while it's on
+  function startReactions(item) {
+    stopReactions(item);
+    if (reduce) return;
+    var pool = (item.getAttribute("data-react") || "💗").split(" ");
+    var box = item.querySelector(".react");
+    var n = 0;
+    item._rx = setInterval(function(){
+      if (document.hidden) return;
+      var s = document.createElement("span");
+      s.className = "rx";
+      s.textContent = pool[n++ % pool.length];
+      s.style.fontSize = (20 + Math.random() * 12).toFixed(0) + "px";
+      s.style.setProperty("--sx", (Math.random() * 46 - 30).toFixed(0) + "px");
+      s.style.setProperty("--sr", (Math.random() * 44 - 22).toFixed(0) + "deg");
+      box.appendChild(s);
+      setTimeout(function(){ s.remove(); }, 2900);
+    }, 620);
+  }
+  function stopReactions(item) { clearInterval(item._rx); }
+
+  function play(item) {
+    var k = items.indexOf(item);
+    // restart from the top: words, camera, bar
+    item.classList.remove("is-on", "is-done");
+    void item.offsetWidth;
+    item.classList.add("is-on");
+    barEls.forEach(function(b, j){
+      b.classList.remove("is-now");
+      b.classList.toggle("is-done", j < k);
+    });
+    void bars.offsetWidth;
+    bars.style.setProperty("--dur", item._dur + "ms");
+    barEls[k].classList.add("is-now");
+    clearTimeout(item._doneT);
+    item._doneT = setTimeout(function(){ item.classList.add("is-done"); }, reduce ? 0 : item._dur);
+    startReactions(item);
+    var id = item.getAttribute("data-id");
+    if (!picked[id]) { picked[id] = true; nPicked++; syncBasket(true); }
+  }
+
+  function stop(item) {
+    item.classList.remove("is-on", "is-done");
+    clearTimeout(item._doneT);
+    stopReactions(item);
+  }
+
+  function activate(slide) {
+    if (current === slide) return;
+    if (current && items.indexOf(current) >= 0) stopReactions(current);
+    current = slide;
+    var isReel = items.indexOf(slide) >= 0;
+    bars.classList.toggle("is-hidden", !isReel);
+    nav.classList.toggle("is-light", !isReel);
+    if (slide === checkout) { revealIn(checkout); celebrateMystery(); }
+    if (slide === cover) revealIn(cover);
+    if (isReel) play(slide);
+  }
+
+  // One pass per frame while she swipes: how far each reel is from the
+  // screen drives the deck transition, and whichever slide fills most of
+  // the screen is the one playing.
+  var ticking = false;
+  var lastO = slides.map(function(){ return 9; });
+  function frame() {
+    ticking = false;
+    var H = scroller.clientHeight, top = scroller.scrollTop;
+    var best = null, bestVis = 0;
+    for (var i = 0; i < slides.length; i++) {
+      var s = slides[i];
+      var o = (s.offsetTop - top) / H;
+      var vis = Math.max(0, Math.min(o + s.offsetHeight / H, 1) - Math.max(o, 0));
+      if (vis > bestVis) { bestVis = vis; best = s; }
+      if (items.indexOf(s) < 0) continue;
+      if (o > -1.05 && o < 1.05) {
+        var oc = Math.max(-1, Math.min(1, o));
+        if (Math.abs(oc - lastO[i]) > 0.002) {
+          s.style.setProperty("--o", oc.toFixed(3));
+          s.style.setProperty("--ao", Math.abs(oc).toFixed(3));
+          s.style.setProperty("--p", oc.toFixed(3));
+          lastO[i] = oc;
+        }
+      } else if (s.classList.contains("is-on") && s !== current) {
+        stop(s); // fully off screen: it replays from the top if she comes back
+      }
+    }
+    if (best && bestVis >= 0.55) activate(best);
+  }
+  // The bill is taller than a screen. Once she has settled on it, snapping
+  // steps aside so it scrolls freely; scroll back up into the reels and it
+  // returns. (Not every browser lets you scroll inside an oversized snap.)
+  var settleT;
+  function settle() {
+    var free = scroller.scrollTop >= checkout.offsetTop - 2;
+    scroller.style.scrollSnapType = free ? "none" : "";
+  }
+  function onScroll() {
+    if (!ticking) { ticking = true; requestAnimationFrame(frame); }
+    clearTimeout(settleT);
+    settleT = setTimeout(settle, 160);
+  }
+  scroller.addEventListener("scroll", onScroll, { passive: true });
+  window.addEventListener("resize", onScroll);
+
+  function go(k) {
+    k = Math.max(0, Math.min(slides.length - 1, k));
+    scroller.scrollTo({ top: slides[k].offsetTop, behavior: reduce ? "auto" : "smooth" });
+  }
+  function step(d) {
+    var k = slides.indexOf(current);
+    // the bill is taller than the screen: scroll inside it before leaving it
+    if (current === checkout) {
+      if (d > 0) { scroller.scrollBy({ top: scroller.clientHeight * 0.8, behavior: reduce ? "auto" : "smooth" }); return; }
+      if (scroller.scrollTop > checkout.offsetTop + 4) { scroller.scrollBy({ top: -scroller.clientHeight * 0.8, behavior: reduce ? "auto" : "smooth" }); return; }
+    }
+    go(k + d);
+  }
+  document.getElementById("start").addEventListener("click", function(){ go(1); });
+  document.getElementById("navUp").addEventListener("click", function(){ step(-1); });
+  document.getElementById("navDown").addEventListener("click", function(){ step(1); });
+  document.addEventListener("keydown", function(e){
+    if (e.altKey || e.ctrlKey || e.metaKey) return;
+    var onButton = e.target && e.target.closest && e.target.closest("button");
+    if (e.key === "ArrowDown" || e.key === "PageDown" || (e.key === " " && !onButton)) { e.preventDefault(); step(1); }
+    else if (e.key === "ArrowUp" || e.key === "PageUp") { e.preventDefault(); step(-1); }
+  });
+
+  /* ---------- crochet sunflowers on the cover ---------- */
+  // The same draggable, tossable pair as the other pages, kept to the cover:
+  // they live inside it, so they leave with it when she swipes up.
+  var SUN = [];
+  var sunRunning = false;
+  function clamp3(min, pref, max) { return Math.max(min, Math.min(pref, max)); }
+
+  function spawnSunflowers() {
+    var W = cover.clientWidth, H = cover.clientHeight;
+    var narrow = W <= 600;
+    for (var i = 0; i < 2; i++) {
+      var right = i === 1;
+      var el = document.createElement("span");
+      el.className = "sunflower" + (right ? " sunflower--right" : "");
+      el.setAttribute("aria-hidden", "true");
+      el.innerHTML = sunflowerSVG();
+      cover.appendChild(el);
+      var w = el.offsetWidth || 84, h = el.offsetHeight || w;
+      var x, y;
+      if (narrow) { // a phone: one top-left, one bottom-right, clear of the words
+        var s = clamp3(2, W * 0.02, 16);
+        x = right ? W - w - s : s;
+        y = right ? H - h - clamp3(10, H * 0.03, 26) : clamp3(30, H * 0.04, 44);
+      } else {      // wider: on the sides, at staggered heights
+        var sx = clamp3(-12, W * 0.01, 24);
+        x = right ? W - w - sx : sx;
+        y = H * (right ? 0.57 : 0.44) - h / 2;
+      }
+      var f = { el: el, w: w, h: h, x: x, y: y, vx: 0, vy: 0, held: false, tvx: 0, tvy: 0, gx: 0, gy: 0, lx: 0, ly: 0, lt: 0 };
+      SUN.push(f);
+      place(f);
+      bindDrag(f);
+    }
+  }
+  function place(f) {
+    f.el.style.transform = "translate3d(" + f.x.toFixed(1) + "px," + f.y.toFixed(1) + "px,0)" + (f.held ? " scale(1.12)" : "");
+  }
+  function bindDrag(f) {
+    f.el.addEventListener("pointerdown", function(e){
+      var r = cover.getBoundingClientRect();
+      f.held = true;
+      f.el.classList.add("is-held");
+      f.el.setPointerCapture(e.pointerId);
+      f.gx = e.clientX - r.left - f.x;
+      f.gy = e.clientY - r.top - f.y;
+      f.lx = e.clientX; f.ly = e.clientY; f.lt = performance.now();
+      f.vx = f.vy = f.tvx = f.tvy = 0;
+      if (!sunRunning) { sunRunning = true; requestAnimationFrame(sunTick); } // the loop rests when idle
+      e.preventDefault();
+    });
+    f.el.addEventListener("pointermove", function(e){
+      if (!f.held) return;
+      var r = cover.getBoundingClientRect();
+      var now = performance.now(), dt = Math.max(8, now - f.lt);
+      f.x = e.clientX - r.left - f.gx;
+      f.y = e.clientY - r.top - f.gy;
+      f.tvx = ((e.clientX - f.lx) / dt) * 16; // px per frame, so the toss matches the drag
+      f.tvy = ((e.clientY - f.ly) / dt) * 16;
+      f.lx = e.clientX; f.ly = e.clientY; f.lt = now;
+    });
+    function release() {
+      if (!f.held) return;
+      f.held = false;
+      f.el.classList.remove("is-held");
+      var stale = performance.now() - f.lt > 120; // stopped before letting go: no fling
+      f.vx = stale ? 0 : Math.max(-40, Math.min(40, f.tvx));
+      f.vy = stale ? 0 : Math.max(-40, Math.min(40, f.tvy));
+    }
+    f.el.addEventListener("pointerup", release);
+    f.el.addEventListener("pointercancel", release);
+  }
+  // Only a throw is simulated; the idle float is the CSS bob, so once a flower
+  // comes to rest the loop stops.
+  function sunTick() {
+    var W = cover.clientWidth, H = cover.clientHeight, M = 8, busy = false;
+    SUN.forEach(function(f){
+      if (f.held) {
+        busy = true;
+      } else if (Math.abs(f.vx) > 0.02 || Math.abs(f.vy) > 0.02) {
+        busy = true;
+        f.x += f.vx; f.y += f.vy;
+        f.vx *= 0.94; f.vy *= 0.94; // a thrown flower settles rather than drifting forever
+        var maxX = Math.max(M, W - f.w - M), maxY = Math.max(M, H - f.h - M);
+        if (f.x < M)    { f.x = M;    f.vx =  Math.abs(f.vx) * 0.7; }
+        if (f.x > maxX) { f.x = maxX; f.vx = -Math.abs(f.vx) * 0.7; }
+        if (f.y < M)    { f.y = M;    f.vy =  Math.abs(f.vy) * 0.7; }
+        if (f.y > maxY) { f.y = maxY; f.vy = -Math.abs(f.vy) * 0.7; }
+      } else {
+        f.vx = f.vy = 0;
+      }
+      place(f);
+    });
+    if (busy) requestAnimationFrame(sunTick); else sunRunning = false;
+  }
+  window.addEventListener("resize", function(){
+    var W = cover.clientWidth, H = cover.clientHeight;
+    SUN.forEach(function(f){
+      f.w = f.el.offsetWidth || f.w;
+      f.h = f.el.offsetHeight || f.h;
+      f.x = Math.max(0, Math.min(f.x, W - f.w - 8));
+      f.y = Math.max(0, Math.min(f.y, H - f.h - 8));
+      place(f);
+    });
+  });
+  spawnSunflowers();
+
+  /* ---------- coupons ---------- */
+  var CKEY = "aisle-coupons";
+  var redeemed = {};
+  try { redeemed = JSON.parse(localStorage.getItem(CKEY)) || {}; } catch (e) {}
+  var coupons = Array.prototype.slice.call(document.querySelectorAll(".coupon"));
+  var mystery = document.querySelector(".coupon--mystery");
+
+  function stampTime(t) {
+    var d = new Date(t);
+    try { return d.toLocaleString("en-IN", { day: "numeric", month: "short", hour: "numeric", minute: "2-digit" }); }
+    catch (e) { return d.toDateString(); }
+  }
+  // The stamp carries when it was redeemed, so her screenshot is the claim.
+  function markRedeemed(c, when) {
+    c.classList.add("is-redeemed");
+    c.querySelector(".coupon__proof").textContent = "redeemed " + stampTime(when) + " · 📸 screenshot it & send it to Boo Boo";
+  }
+
+  coupons.forEach(function(c){
+    var id = c.getAttribute("data-coupon");
+    var btn = c.querySelector(".coupon__btn");
+    btn.setAttribute("aria-label", "Redeem: " + c.querySelector(".coupon__title").textContent);
+    if (redeemed[id]) markRedeemed(c, redeemed[id]);
+    var armT;
+    btn.addEventListener("click", function(){
+      if (btn.disabled || c.classList.contains("is-redeemed")) return;
+      // two taps, so a stray one mid-scroll can't spend a coupon
+      if (!btn.classList.contains("is-arming")) {
+        btn.classList.add("is-arming");
+        btn.textContent = "really? 🥹";
+        clearTimeout(armT);
+        armT = setTimeout(function(){ btn.classList.remove("is-arming"); btn.textContent = "redeem"; }, 3000);
+        return;
+      }
+      clearTimeout(armT);
+      btn.classList.remove("is-arming");
+      redeemed[id] = Date.now();
+      try { localStorage.setItem(CKEY, JSON.stringify(redeemed)); } catch (e) {}
+      markRedeemed(c, redeemed[id]);
+      burstFrom(c.querySelector(".coupon__stamp"), 14);
+    });
+  });
+
+  // the mystery coupon opens once she has liked every reel
+  var mysteryOpenedNow = false, likesReady = false;
+  function syncMystery(n) {
+    var wasLocked = mystery.classList.contains("is-locked");
+    var locked = n < TOTAL;
+    var btn = mystery.querySelector(".coupon__btn");
+    mystery.style.setProperty("--got", Math.round(n / TOTAL * 100) + "%");
+    mystery.classList.toggle("is-locked", locked);
+    if (locked) {
+      document.getElementById("mysteryFine").textContent = "locked · like all 12 reels to open it (" + n + " so far)";
+      btn.disabled = true;
+      btn.textContent = "locked";
+    } else {
+      document.getElementById("mysteryFine").textContent = "one surprise, planned by me · you’ll know it when you see it";
+      if (!mystery.classList.contains("is-redeemed")) {
+        btn.disabled = false;
+        if (!btn.classList.contains("is-arming")) btn.textContent = "redeem";
+      }
+      if (wasLocked && likesReady) mysteryOpenedNow = true; // shake it open when she gets there
+    }
+  }
+  function celebrateMystery() {
+    if (!mysteryOpenedNow || reduce) return;
+    mysteryOpenedNow = false;
+    setTimeout(function(){
+      mystery.classList.add("is-unlocking");
+      burstFrom(mystery, 16);
+      setTimeout(function(){ mystery.classList.remove("is-unlocking"); }, 800);
+    }, 900);
+  }
+
+  // a small note that floats up and goes
+  function toast(text) {
+    var t = document.createElement("div");
+    t.className = "toast";
+    t.setAttribute("role", "status");
+    t.textContent = text;
+    document.body.appendChild(t);
+    requestAnimationFrame(function(){ t.classList.add("is-up"); });
+    setTimeout(function(){ t.classList.remove("is-up"); }, 2800);
+    setTimeout(function(){ t.remove(); }, 3300);
+  }
+
+  /* ---------- likes ---------- */
+  var KEY = "aisle-likes";
+  var liked = {};
+  try { (JSON.parse(localStorage.getItem(KEY)) || []).forEach(function(id){ liked[id] = true; }); } catch (e) {}
+  var likedOut = document.getElementById("likedN");
+
+  function saveLikes() {
+    try { localStorage.setItem(KEY, JSON.stringify(Object.keys(liked))); } catch (e) {}
+  }
+  function syncLikes() {
+    var n = Object.keys(liked).length;
+    likedOut.textContent = n + " / " + TOTAL;
+    syncMystery(n);
+  }
+  function setLike(item, on) {
+    var id = item.getAttribute("data-id");
+    var btn = item.querySelector(".like");
+    if (on) liked[id] = true; else delete liked[id];
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    if (on && !reduce) {
+      btn.classList.remove("is-popping");
+      void btn.offsetWidth;
+      btn.classList.add("is-popping");
+      burstFrom(btn, 7);
+    }
+    saveLikes();
+    syncLikes();
+    if (on && Object.keys(liked).length === TOTAL) toast("🌻 all 12 liked · your mystery coupon just opened");
+  }
+
+  var HEART = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5C6 16.4 2.5 13.2 2.5 9.2A4.7 4.7 0 0 1 12 6.6a4.7 4.7 0 0 1 9.5 2.6c0 4-3.5 7.2-9.5 11.3z" fill="#FF3B6B" stroke="#fff" stroke-width="1.4"/></svg>';
+  function bigHeart(host, x, y) {
+    if (reduce) return;
+    var h = document.createElement("span");
+    h.className = "tapheart";
+    h.style.left = x + "px";
+    h.style.top = y + "px";
+    h.innerHTML = HEART;
+    host.appendChild(h);
+    setTimeout(function(){ h.remove(); }, 1000);
+  }
+
+  items.forEach(function(item){
+    var id = item.getAttribute("data-id");
+    var btn = item.querySelector(".like");
+    var stage = item.querySelector(".stage");
+    if (liked[id]) btn.setAttribute("aria-pressed", "true");
+
+    btn.addEventListener("click", function(){
+      setLike(item, btn.getAttribute("aria-pressed") !== "true");
+    });
+    item.querySelector(".replay").addEventListener("click", function(){ play(item); });
+    item.querySelector(".basket").addEventListener("click", function(){ go(slides.length - 1); });
+
+    // A tap sprinkles a couple of hearts; a double-tap likes it, the way she'd
+    // like a reel. Hand-rolled because iOS won't send dblclick for touch.
+    var last = null;
+    stage.addEventListener("pointerup", function(e){
+      if (e.button > 0 || (e.target.closest && e.target.closest(".rail"))) return;
+      var r = stage.getBoundingClientRect();
+      var x = e.clientX - r.left, y = e.clientY - r.top;
+      var now = performance.now();
+      if (last && now - last.t < 340 && Math.abs(x - last.x) < 44 && Math.abs(y - last.y) < 44) {
+        last = null;
+        bigHeart(stage, x, y);
+        if (btn.getAttribute("aria-pressed") !== "true") setLike(item, true);
+      } else {
+        last = { t: now, x: x, y: y };
+        burst(e.clientX, e.clientY, 3);
+      }
+    });
+  });
+  syncLikes();
+  likesReady = true;
+  syncBasket(false);
+
+  // start on the cover, with keys going to the reels
+  try { scroller.focus({ preventScroll: true }); } catch (e) {}
+  frame();
+  if (reduce) revealIn(cover);
+
+  /* ---------- the signoff still gives something back ---------- */
+  var math = document.getElementById("math");
+  math.addEventListener("click", function(){ burstFrom(math, 34); });
+
+})();
+</script>
+</body>
+</html>
